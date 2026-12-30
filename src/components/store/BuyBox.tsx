@@ -21,11 +21,11 @@ export function BuyBox({ product }: { product: Product }) {
       {product.options.map((option, i) => (
         <fieldset key={option.name} className="mb-5">
           <legend className="mb-2 font-semibold text-ink">{option.name}</legend>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(98px,1fr))] gap-2 sm:grid-cols-[repeat(auto-fit,minmax(130px,1fr))]">
+          <div className="grid auto-rows-fr grid-cols-3 gap-2">
             {option.choices.map((choice) => (
               <label
                 key={choice.label}
-                className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-2 rounded-[10px] border border-[#c9d1e0] px-3 py-2 leading-tight text-ink transition-colors hover:border-brand has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+                className="relative flex min-h-[76px] cursor-pointer flex-col justify-center rounded-[10px] border border-[#c9d1e0] px-3 py-2 text-[15px] max-[350px]:px-2 leading-tight text-ink transition-colors hover:border-brand has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
               >
                 <input
                   type="radio"
@@ -34,10 +34,9 @@ export function BuyBox({ product }: { product: Product }) {
                   onChange={() => setChoices(choices.map((c, n) => (n === i ? choice.label : c)))}
                   className="peer sr-only"
                 />
-                <Check size={16} aria-hidden="true" className="hidden shrink-0 text-brand peer-checked:block" />
-                <span className="min-w-0 flex-1 leading-snug">
-                  {choice.label} {choice.add > 0 && <span className="whitespace-nowrap text-sm text-ink-3">+{taka(choice.add)}</span>}
-                </span>
+                <Check size={16} aria-hidden="true" strokeWidth={2.6} className="absolute right-2 top-2 hidden text-brand peer-checked:block" />
+                <span className="pr-3">{choice.label}</span>
+                {choice.add > 0 && <span className="mt-0.5 whitespace-nowrap text-sm text-ink-3">+{taka(choice.add)}</span>}
               </label>
             ))}
           </div>

@@ -8,7 +8,7 @@ interface Service {
   estimateType?: string;
 }
 
-/** Order matters here: it matches SERVICE_OBJECTS in src/components/three/ServiceObjects.tsx. */
+/** Order matters here: the scene numbers match SERVICE_OBJECTS and public/showcase/service-0 to 5. */
 export const SERVICES: Service[] = [
   {
     id: "ecommerce",

@@ -1,130 +1,94 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Globe, LayoutDashboard, ShoppingBag, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { prefillContactForm } from "@/lib/contact-prefill";
 import { subscribeEstimateType } from "@/lib/estimate-type";
-import {
-  BUDGET_BANDS,
-  PROJECT_TYPES,
-  SCALE_TIERS,
-  TIMELINE_OPTIONS,
-  TYPICAL_DELIVERABLES,
-} from "@/lib/estimator-config";
+import { BUDGET_BANDS, PROJECT_TYPES, SCALE_TIERS, TIMELINE_OPTIONS, TYPICAL_DELIVERABLES } from "@/lib/estimator-config";
 import { ChoiceGroup } from "./ChoiceGroup";
 
-/** Each project type starts in the budget band with the same range. */
-function bandForType(typeId: string): string {
-  const range = PROJECT_TYPES.find((t) => t.id === typeId)?.baseRange;
-  return (BUDGET_BANDS.find((b) => b.range === range) ?? BUDGET_BANDS[0]).id;
+const ICONS = { Globe, ShoppingBag, LayoutDashboard, Sparkles };
+
+const amounts = (range: string) => (range.match(/[\d,]+/g) ?? []).map((n) => Number(n.replace(/,/g, "")));
+const pick = <T extends { id: string }>(list: T[], id: string) => list.find((item) => item.id === id) ?? list[0];
+
+/** The range for this size, with the same multipliers the products use. */
+function rangeFor(baseRange: string, multiplier: number): string {
+  const [low, high] = amounts(baseRange).map((n) => `৳${Math.round(n * multiplier).toLocaleString("en-US")}`);
+  return `${low} – ${high}${baseRange.endsWith("+") ? "+" : ""}`;
 }
+
+/** The highest budget band that starts at or below the price. */
+const bandFor = (price: number) => BUDGET_BANDS.findLast((b) => amounts(b.range)[0] <= price) ?? BUDGET_BANDS[0];
 
 export function Estimator() {
   const [typeId, setTypeId] = useState(PROJECT_TYPES[0].id);
   const [scaleId, setScaleId] = useState(SCALE_TIERS[0].id);
   const [timelineId, setTimelineId] = useState(TIMELINE_OPTIONS[1].id);
-  const [budgetId, setBudgetId] = useState(BUDGET_BANDS[0].id);
+  useEffect(() => subscribeEstimateType(setTypeId), []);
 
-  const chooseType = (id: string) => {
-    setTypeId(id);
-    setBudgetId(bandForType(id));
-  };
-
-  useEffect(
-    () =>
-      subscribeEstimateType((id) => {
-        setTypeId(id);
-        setBudgetId(bandForType(id));
-      }),
-    []
-  );
-
-  const type = PROJECT_TYPES.find((t) => t.id === typeId) ?? PROJECT_TYPES[0];
-  const scale = SCALE_TIERS.find((s) => s.id === scaleId) ?? SCALE_TIERS[0];
-  const timeline = TIMELINE_OPTIONS.find((t) => t.id === timelineId) ?? TIMELINE_OPTIONS[0];
-  const budget = BUDGET_BANDS.find((b) => b.id === budgetId) ?? BUDGET_BANDS[0];
+  const type = pick(PROJECT_TYPES, typeId);
+  const scale = pick(SCALE_TIERS, scaleId);
+  const timeline = pick(TIMELINE_OPTIONS, timelineId);
+  const range = rangeFor(type.baseRange, scale.multiplier);
 
   const send = () =>
     prefillContactForm({
-      scopeText: `Project: ${type.title}\nSize: ${scale.title}\nTimeline: ${timeline.title}\nBudget: ${budget.range}\n\nAbout the project: `,
-      budgetBand: budget.id,
+      scopeText: `Project: ${type.title}\nSize: ${scale.title}\nTimeline: ${timeline.title}\nPrice range: ${range}\n\nAbout the project: `,
+      budgetBand: bandFor(amounts(range)[0]).id,
       source: "estimator",
     });
 
   return (
-    <section id="estimator" className="section-y">
-      <div className="site-container">
-        <h2 className="section-title reveal max-w-3xl">Get a price range in under a minute.</h2>
-
-        <div className="mt-7 grid items-start gap-x-12 gap-y-8 lg:grid-cols-[1.6fr_1fr]">
-          <div className="space-y-7">
-            <ChoiceGroup
-              name="type"
-              legend="What are you building?"
-              value={typeId}
-              onChange={chooseType}
-              columns={2}
-              options={PROJECT_TYPES.map((t) => ({ id: t.id, title: t.title, text: t.tagline }))}
-            />
-            <ChoiceGroup
-              name="scale"
-              legend="How big is the first version?"
-              value={scaleId}
-              onChange={setScaleId}
-              columns={3}
-              options={SCALE_TIERS.map((s) => ({ id: s.id, title: s.title, text: s.description }))}
-            />
-            <ChoiceGroup
-              name="timeline"
-              legend="When do you need it?"
-              value={timelineId}
-              onChange={setTimelineId}
-              columns={4}
-              options={TIMELINE_OPTIONS.map((t) => ({ id: t.id, title: t.title }))}
-            />
-            <ChoiceGroup
-              name="budget"
-              legend="What budget are you comfortable with?"
-              value={budgetId}
-              onChange={setBudgetId}
-              columns={4}
-              options={BUDGET_BANDS.map((b) => ({ id: b.id, title: b.range }))}
-            />
-          </div>
-
-          <aside aria-label="Your estimate" className="on-ink rounded-[28px] bg-brand p-6 text-white sm:p-8 lg:sticky lg:top-24">
-            <div aria-live="polite">
-              <p>{type.title}</p>
-              <p className="mt-2 text-[2rem] font-extrabold leading-tight tracking-tight">{type.baseRange}</p>
-              <p className="mt-2 text-sky">Typical starting range. Bigger versions cost more.</p>
-              <dl className="mt-6 border-t-2 border-dashed border-white/40 pt-4">
-                {[
-                  ["Size", scale.title],
-                  ["Timeline", timeline.title],
-                  ["Your budget", budget.range],
-                ].map(([label, value]) => (
-                  <div key={label} className="flex justify-between gap-6 py-1.5">
-                    <dt className="shrink-0 text-sky">{label}</dt>
-                    <dd className="text-right font-semibold">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+    <section id="estimator" className="site-container pb-[clamp(48px,6vw,88px)]">
+      <h2 className="section-title">What it costs</h2>
+      <div className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-2">
+        <div className="flex flex-col gap-6 rounded-[28px] border border-line p-5 sm:p-8">
+          <fieldset>
+            <legend className="font-semibold text-ink">What are you building?</legend>
+            <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+              {PROJECT_TYPES.map((t) => {
+                const Icon = ICONS[t.iconName];
+                return (
+                  <label
+                    key={t.id}
+                    className="flex h-[136px] cursor-pointer flex-col justify-between rounded-2xl border border-[#c9d1e0] p-3.5 font-semibold max-[350px]:p-2.5 max-[350px]:text-[15px] leading-tight text-ink sm:h-[118px] sm:p-4 transition-colors hover:border-brand has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+                  >
+                    <input type="radio" name="estimate-type" value={t.id} checked={typeId === t.id} onChange={() => setTypeId(t.id)} className="sr-only" />
+                    <Icon size={26} aria-hidden="true" className="text-brand" />
+                    {t.title}
+                  </label>
+                );
+              })}
             </div>
-            <p className="mt-4 border-t-2 border-dashed border-white/40 pt-5 font-semibold">Always included</p>
-            <ul className="mt-2 space-y-1.5">
-              {TYPICAL_DELIVERABLES.map((item) => (
-                <li key={item} className="flex gap-2.5 leading-snug">
-                  <Check size={19} className="mt-0.5 shrink-0" aria-hidden="true" /> {item}
-                </li>
-              ))}
-            </ul>
-            <Button variant="white" onClick={send} className="mt-7 w-full">
-              Send this to us <ArrowRight size={18} aria-hidden="true" />
-            </Button>
-            <p className="mt-3 text-center text-sky">We confirm the final price after a call.</p>
-          </aside>
+          </fieldset>
+          <div>
+            <ChoiceGroup name="scale" legend="How big is the first version?" value={scaleId} onChange={setScaleId} options={SCALE_TIERS} />
+            <p className="mt-2 min-h-[3em] text-[15px] sm:min-h-0">{scale.description}</p>
+          </div>
+          <ChoiceGroup name="timeline" legend="When do you need it?" value={timelineId} onChange={setTimelineId} options={TIMELINE_OPTIONS} />
         </div>
+
+        <aside aria-label="Your price range" className="on-ink flex flex-col rounded-[28px] bg-brand p-6 text-white sm:p-9">
+          <div aria-live="polite">
+            <p className="text-lg">
+              {type.title}, {scale.title.toLowerCase()}
+            </p>
+            <p className="mt-2 text-[clamp(1.9rem,3.6vw,3.1rem)] font-semibold leading-[1.1] tracking-tight">{range}</p>
+            <p className="mt-3 text-sky">A usual starting range. We agree the final price with you after a call.</p>
+          </div>
+          <ul className="my-7 divide-y divide-white/20 border-y border-white/20">
+            {TYPICAL_DELIVERABLES.map((item) => (
+              <li key={item} className="flex gap-3 py-3 leading-snug">
+                <Check size={19} className="mt-0.5 shrink-0 text-mint" aria-hidden="true" /> {item}
+              </li>
+            ))}
+          </ul>
+          <Button variant="white" onClick={send} className="mt-auto min-h-[52px] w-full">
+            Send this to us <ArrowRight size={18} aria-hidden="true" />
+          </Button>
+        </aside>
       </div>
     </section>
   );

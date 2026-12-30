@@ -5,42 +5,28 @@ interface ChoiceGroupProps {
   legend: string;
   value: string;
   onChange: (id: string) => void;
-  columns: 2 | 3 | 4;
-  options: { id: string; title: string; text?: string }[];
+  options: { id: string; title: string }[];
 }
 
-const COLUMNS = {
-  2: "grid-cols-2",
-  3: "grid-cols-3",
-  4: "grid-cols-2 xl:grid-cols-4",
-} as const;
-
-export function ChoiceGroup({ name, legend, value, onChange, columns, options }: ChoiceGroupProps) {
-  const chosen = options.find((o) => o.id === value)?.text;
+/** One bar with equal parts, so every answer has the same size. */
+export function ChoiceGroup({ name, legend, value, onChange, options }: ChoiceGroupProps) {
   return (
     <fieldset>
-      <legend className="text-xl font-bold tracking-tight">{legend}</legend>
-      <div className={cn("mt-3 grid gap-2 sm:gap-3", COLUMNS[columns])}>
+      <legend className="font-semibold text-ink">{legend}</legend>
+      <div className="mt-2.5 grid auto-cols-fr grid-flow-col gap-1 rounded-[14px] bg-brand-soft p-1">
         {options.map((option) => (
           <label
             key={option.id}
-            className="cursor-pointer rounded-2xl border-2 border-line px-3 py-3 transition-colors max-sm:grid max-sm:min-h-[52px] max-sm:place-items-center max-sm:text-center sm:px-4 sm:py-3.5 hover:border-brand has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+            className={cn(
+              "grid h-12 cursor-pointer place-items-center rounded-[10px] px-0.5 text-center text-sm max-[350px]:text-[12.5px] font-semibold leading-tight transition-colors sm:text-[15px]",
+              "hover:text-brand has-checked:bg-paper has-checked:text-brand-deep has-checked:shadow-[0_3px_10px_-3px_rgb(11_29_75/0.3)] has-focus-visible:outline-3 has-focus-visible:outline-brand"
+            )}
           >
-            <input
-              type="radio"
-              name={`estimate-${name}`}
-              value={option.id}
-              checked={value === option.id}
-              onChange={() => onChange(option.id)}
-              className="sr-only"
-            />
-            <span className="block font-semibold leading-snug max-sm:text-[15px]">{option.title}</span>
-            {option.text && <span className="mt-1 hidden leading-normal text-ink-2 sm:block">{option.text}</span>}
+            <input type="radio" name={`estimate-${name}`} value={option.id} checked={value === option.id} onChange={() => onChange(option.id)} className="sr-only" />
+            {option.title}
           </label>
         ))}
       </div>
-      {/* Phones show the text of the chosen answer only. */}
-      {chosen && <p className="mt-2.5 text-[15px] text-ink-2 sm:hidden">{chosen}</p>}
     </fieldset>
   );
 }

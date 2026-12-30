@@ -1,76 +1,57 @@
+import { RiseList } from "@/components/store/RiseList";
+import { STEP_ART } from "./StepArt";
+
 const STEPS = [
-  {
-    title: "Talk",
-    text: "You explain the business and what isn't working. We ask questions until the scope is clear.",
-    gets: "A written scope, timeline and price",
-  },
-  {
-    title: "Design",
-    text: "We sketch the pages, then turn them into a clickable prototype you can try on your phone.",
-    gets: "A prototype to approve",
-  },
-  {
-    title: "Build",
-    text: "We write the site or app and connect payments, delivery and whatever else it depends on.",
-    gets: "A working version to test",
-  },
-  {
-    title: "Launch",
-    text: "We set up the server, domain and SSL, test it all once more, and put it live.",
-    gets: "The live site and all the source code",
-  },
+  { title: "Talk", text: "You explain the business and what isn't working. We ask until the scope is clear.", gets: "A written scope and price" },
+  { title: "Design", text: "We draw the pages, then make a version you can click through on your phone.", gets: "A prototype to approve" },
+  { title: "Build", text: "We write the site or app and connect payments, delivery and what else it needs.", gets: "A working version to test" },
+  { title: "Launch", text: "We set up the server, domain and SSL, test it all once more, and put it live.", gets: "The live site and its code" },
 ];
 
 const TOOLS = [
-  { area: "Web and 3D", names: "Next.js, React, TypeScript, Tailwind CSS, Three.js" },
-  { area: "Backend", names: "Python, Django, FastAPI, GraphQL, WebSocket" },
-  { area: "Data", names: "PostgreSQL, Redis, MongoDB, pgvector" },
-  { area: "AI", names: "Gemini API, PyTorch, LangChain, YOLO, Whisper" },
-  { area: "Hosting", names: "Docker, Kubernetes, Terraform, Grafana" },
+  { area: "Web and 3D", names: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js"] },
+  { area: "Backend", names: ["Python", "Django", "FastAPI", "GraphQL", "WebSocket"] },
+  { area: "Data", names: ["PostgreSQL", "Redis", "MongoDB", "pgvector"] },
+  { area: "AI", names: ["Gemini API", "PyTorch", "LangChain", "YOLO", "Whisper"] },
+  { area: "Hosting", names: ["Docker", "Kubernetes", "Terraform", "Grafana"] },
 ];
 
 export function Process() {
   return (
-    <section id="process" className="section-y bg-mist">
-      <div className="site-container">
-        <h2 className="section-title reveal max-w-3xl">From first call to live site in four steps.</h2>
+    <section id="process" className="site-container pb-[clamp(48px,6vw,88px)]">
+      <h2 className="section-title">How we work</h2>
+      <RiseList className="mt-6 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4">
+        {STEPS.map((step, i) => (
+          <li key={step.title} className="flex flex-col">
+            <div aria-hidden="true" className="grid h-[210px] place-items-center overflow-hidden rounded-[24px] bg-brand-soft">
+              {STEP_ART[i]}
+            </div>
+            <h3 className="mt-5 text-xl">
+              {i + 1}. {step.title}
+            </h3>
+            <p className="mb-3 mt-1.5">{step.text}</p>
+            <p className="mt-auto font-semibold text-brand-deep">
+              <span className="sr-only">You get: </span>
+              {step.gets}
+            </p>
+          </li>
+        ))}
+      </RiseList>
 
-        <div className="relative mt-9 lg:mt-12">
-          <span aria-hidden="true" className="draw-x absolute inset-x-0 top-0 hidden h-[3px] bg-brand lg:block" />
-          <ol className="grid gap-y-7 lg:grid-cols-4">
-          {STEPS.map((step, i) => (
-            <li
-              key={step.title}
-              className="relative border-l-[3px] border-brand pl-8 lg:flex lg:flex-col lg:border-l-0 lg:pl-0 lg:pr-8 lg:pt-9"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute -left-[21px] top-0 grid h-10 w-10 place-items-center rounded-full bg-brand font-extrabold text-white leading-none lg:-top-[21px] lg:left-0"
-              >
-                {i + 1}
-              </span>
-              <h3 className="pt-1 text-[1.4rem] lg:pt-0">{step.title}</h3>
-              <p className="mb-3.5 mt-2 text-ink-2">{step.text}</p>
-              <p className="rounded-xl bg-paper px-4 py-2.5 lg:mt-auto">
-                <span className="text-ink-2 lg:block">You get </span>
-                <span className="font-bold">{step.gets}</span>
-              </p>
-            </li>
+      <div className="mt-12 rounded-[24px] bg-mist p-6 lg:mt-16 lg:p-9">
+        <h3 className="text-2xl">What we build with</h3>
+        <dl className="mt-3">
+          {TOOLS.map((tool) => (
+            <div key={tool.area} className="grid gap-x-6 gap-y-1.5 border-b border-line py-3.5 last:border-0 last:pb-0 sm:grid-cols-[150px_1fr]">
+              <dt className="font-semibold text-ink">{tool.area}</dt>
+              <dd className="flex flex-wrap gap-x-7 gap-y-1">
+                {tool.names.map((name) => (
+                  <span key={name}>{name}</span>
+                ))}
+              </dd>
+            </div>
           ))}
-        </ol>
-        </div>
-
-        <div className="mt-10 lg:mt-14">
-          <h3 className="text-[1.4rem]">What we build with</h3>
-          <dl className="mt-4 grid gap-x-10 gap-y-3 sm:grid-cols-2 sm:gap-y-6 lg:grid-cols-5">
-            {TOOLS.map((tool) => (
-              <div key={tool.area} className="max-sm:grid max-sm:grid-cols-[92px_minmax(0,1fr)] max-sm:gap-3">
-                <dt className="font-bold">{tool.area}</dt>
-                <dd className="text-ink-2 sm:mt-1">{tool.names}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        </dl>
       </div>
     </section>
   );

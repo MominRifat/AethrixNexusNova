@@ -3,7 +3,8 @@ import { Contact } from "@/components/sections/Contact/Contact";
 import { Estimator } from "@/components/sections/Estimator/Estimator";
 import { Process } from "@/components/sections/Process/Process";
 import { Services } from "@/components/sections/Services/Services";
-import { PageHead } from "@/components/store/PageHead";
+import { ServicesHero } from "@/components/sections/Services/ServicesHero";
+import { Breadcrumb } from "@/components/store/PageHead";
 import { getServices } from "@/lib/store";
 
 export const metadata: Metadata = {
@@ -16,9 +17,10 @@ export default async function ServicesPage() {
   const services = await getServices();
   return (
     <>
-      <PageHead title="IT services">
-        <p className="mt-4 max-w-2xl text-[17px]">E-commerce, management systems, websites, apps, AI and hosting, from one team in Dhaka.</p>
-      </PageHead>
+      <div className="site-container pt-[30px]">
+        <Breadcrumb title="Services" />
+      </div>
+      <ServicesHero />
       {services.length > 0 && <Services services={services} />}
       <Process />
       <Estimator />
