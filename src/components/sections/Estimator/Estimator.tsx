@@ -57,8 +57,8 @@ export function Estimator() {
       <div className="site-container">
         <h2 className="section-title reveal max-w-3xl">Get a price range in under a minute.</h2>
 
-        <div className="mt-12 grid items-start gap-x-12 gap-y-10 lg:grid-cols-[1.6fr_1fr]">
-          <div className="space-y-10">
+        <div className="mt-7 grid items-start gap-x-12 gap-y-8 lg:grid-cols-[1.6fr_1fr]">
+          <div className="space-y-7">
             <ChoiceGroup
               name="type"
               legend="What are you building?"

@@ -35,9 +35,9 @@ export function Process() {
       <div className="site-container">
         <h2 className="section-title reveal max-w-3xl">From first call to live site in four steps.</h2>
 
-        <div className="relative mt-14">
+        <div className="relative mt-9 lg:mt-12">
           <span aria-hidden="true" className="draw-x absolute inset-x-0 top-0 hidden h-[3px] bg-brand lg:block" />
-          <ol className="grid gap-y-10 lg:grid-cols-4">
+          <ol className="grid gap-y-7 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <li
               key={step.title}
@@ -49,10 +49,10 @@ export function Process() {
               >
                 {i + 1}
               </span>
-              <h3 className="pt-1 text-[1.7rem] lg:pt-0">{step.title}</h3>
-              <p className="mt-3 mb-5 text-ink-2">{step.text}</p>
-              <p className="rounded-xl bg-paper px-4 py-3 lg:mt-auto">
-                <span className="block text-ink-2">You get</span>
+              <h3 className="pt-1 text-[1.4rem] lg:pt-0">{step.title}</h3>
+              <p className="mb-3.5 mt-2 text-ink-2">{step.text}</p>
+              <p className="rounded-xl bg-paper px-4 py-2.5 lg:mt-auto">
+                <span className="text-ink-2 lg:block">You get </span>
                 <span className="font-bold">{step.gets}</span>
               </p>
             </li>
@@ -60,13 +60,13 @@ export function Process() {
         </ol>
         </div>
 
-        <div className="mt-20">
-          <h3 className="text-[1.7rem]">What we build with</h3>
-          <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-10 lg:mt-14">
+          <h3 className="text-[1.4rem]">What we build with</h3>
+          <dl className="mt-4 grid gap-x-10 gap-y-3 sm:grid-cols-2 sm:gap-y-6 lg:grid-cols-5">
             {TOOLS.map((tool) => (
-              <div key={tool.area}>
+              <div key={tool.area} className="max-sm:grid max-sm:grid-cols-[92px_minmax(0,1fr)] max-sm:gap-3">
                 <dt className="font-bold">{tool.area}</dt>
-                <dd className="mt-1 text-ink-2">{tool.names}</dd>
+                <dd className="text-ink-2 sm:mt-1">{tool.names}</dd>
               </div>
             ))}
           </dl>
