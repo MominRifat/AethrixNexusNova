@@ -1,62 +1,31 @@
-import { Calendar, MessageCircle } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
-import { SkyBackdrop } from "@/components/ui/SkyBackdrop";
-import { SITE_CONFIG, whatsappLink } from "@/lib/site-config";
-import { getSettings } from "@/lib/store";
+import { Clock, FileCode2, ShieldCheck } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { ContactForm } from "./ContactForm";
+import { ContactWays } from "./ContactWays";
 
-export async function Contact() {
-  const settings = await getSettings();
-  const whatsapp = whatsappLink(settings.whatsapp);
+const ICONS = [Clock, FileCode2, ShieldCheck];
 
+export function Contact() {
   return (
-    <section id="contact" className="on-ink section-y relative isolate overflow-hidden bg-brand text-white">
-      <SkyBackdrop tone="text" />
-      <div className="site-container grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
-        <div>
-          <h2 className="display">
-            <span lang="bn" className="block leading-[1.2]">
-              চলুন, কথা বলি।
-            </span>
-          </h2>
-          <p className="mt-4 max-w-md text-[1.15rem]">
-            Tell us about your project in Bangla or English. A few lines are enough to start.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            {whatsapp && (
-              <ButtonLink href={whatsapp} target="_blank" rel="noopener noreferrer" variant="white">
-                <MessageCircle size={19} aria-hidden="true" /> WhatsApp us
-              </ButtonLink>
-            )}
-            {SITE_CONFIG.calendarUrl && (
-              <ButtonLink href={SITE_CONFIG.calendarUrl} target="_blank" rel="noopener noreferrer" variant="outline">
-                <Calendar size={19} aria-hidden="true" /> Book a call
-              </ButtonLink>
-            )}
-          </div>
-
-          <address className="not-italic">
-            <a
-              href={`mailto:${settings.email}`}
-              className="text-xl font-bold underline decoration-2 underline-offset-[6px] hover:decoration-4"
-            >
-              {settings.email}
-            </a>
-            <span className="mt-3 block">{settings.location}</span>
-          </address>
-
-          <dl className="mt-10 max-w-md space-y-5 border-t border-white/40 pt-6">
-            {SITE_CONFIG.commitments.map((c) => (
-              <div key={c.title}>
-                <dt className="font-bold">{c.title}</dt>
-                <dd>{c.description}</dd>
-              </div>
-            ))}
+    <section id="contact" className="site-container section-y scroll-mt-24">
+      <h2 className="section-title">Tell us about your project</h2>
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
+        <ContactForm />
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:sticky lg:top-28">
+          <ContactWays />
+          <dl className="space-y-5 rounded-[24px] bg-ink p-6 text-white/85">
+            {SITE_CONFIG.commitments.map((c, i) => {
+              const Icon = ICONS[i % ICONS.length];
+              return (
+                <div key={c.title} className="grid grid-cols-[24px_1fr] gap-x-3.5">
+                  <Icon size={22} aria-hidden="true" className="row-span-2 mt-0.5 text-mint" />
+                  <dt className="font-semibold text-white">{c.title}</dt>
+                  <dd className="text-[15px]">{c.description}</dd>
+                </div>
+              );
+            })}
           </dl>
         </div>
-
-        <ContactForm />
       </div>
     </section>
   );

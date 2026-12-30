@@ -4,7 +4,12 @@ import { ButtonLink } from "@/components/ui/Button";
 import { getTeam } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-const TILES = ["bg-brand text-white", "bg-ink text-white", "bg-mint text-ink"];
+/** Shown until a photo is uploaded: a scene, and the colour of the initials beside it. */
+const TILES = [
+  { art: "/showcase/team-1.webp", badge: "bg-brand text-white" },
+  { art: "/showcase/team-2.webp", badge: "bg-ink text-white" },
+  { art: "/showcase/team-3.webp", badge: "bg-mint text-ink" },
+];
 
 const initials = (name: string) => {
   const words = name.trim().split(/\s+/);
@@ -19,7 +24,7 @@ function GitHubMark() {
   );
 }
 
-const linkStyle = { target: "_blank", rel: "noopener noreferrer", className: "rounded-full px-4" } as const;
+const linkStyle = { target: "_blank", rel: "noopener noreferrer", className: "flex-1 rounded-full px-4" } as const;
 
 export async function Team() {
   const team = await getTeam();
@@ -28,19 +33,31 @@ export async function Team() {
     <section id="team" className="site-container">
       <h2 className="section-title">Meet the Masterminds</h2>
       <ul className="mt-5 grid gap-6 md:grid-cols-3 lg:mt-7">
-        {team.map((person, i) => (
-          <li key={person.id} className="reveal-card flex flex-col rounded-[28px] border border-line bg-paper p-3 shadow-[0_18px_40px_-28px_rgb(11_29_75/0.45)]">
-            <div className={cn("relative aspect-[5/4] overflow-hidden rounded-[20px]", TILES[i % TILES.length])}>
+        {team.map((person, i) => {
+          const tile = TILES[i % TILES.length];
+          return (
+          <li
+            key={person.id}
+            className="reveal-card group flex flex-col rounded-[28px] border border-line bg-paper p-3 shadow-[0_18px_40px_-28px_rgb(11_29_75/0.45)] transition-[border-color,box-shadow] duration-300 hover:border-brand/40 hover:shadow-[0_30px_60px_-28px_rgb(31_87_209/0.5)]"
+          >
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[20px] bg-brand-soft">
+              <Image
+                src={person.image || tile.art}
+                alt={person.image ? person.name : ""}
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+              />
+            </div>
+            <div className="flex flex-1 flex-col px-3 pb-3">
               {person.image ? (
-                <Image src={person.image} alt={person.name} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                <div className="h-5" />
               ) : (
-                <span aria-hidden="true" className="absolute bottom-4 left-6 text-[clamp(5rem,9vw,8rem)] font-semibold leading-none tracking-[-0.05em]">
+                <span aria-hidden="true" className={cn("relative -mt-9 mb-3 grid h-[72px] w-[72px] place-items-center rounded-[22px] text-[26px] font-semibold tracking-tight ring-[6px] ring-paper", tile.badge)}>
                   {initials(person.name)}
                 </span>
               )}
-            </div>
-            <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-              <h3 className="text-xl">{person.name}</h3>
+              <h3 className="text-[22px]">{person.name}</h3>
               <p className="mt-0.5 text-[15px] font-semibold text-brand">{person.role}</p>
               <p className="mt-2">{person.bio}</p>
               {(person.portfolio || person.github) && (
@@ -59,7 +76,8 @@ export async function Team() {
               )}
             </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );
