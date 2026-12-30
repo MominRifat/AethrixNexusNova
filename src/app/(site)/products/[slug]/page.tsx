@@ -25,12 +25,17 @@ export default async function ProductPage({ params }: Props) {
   const rest = (await getProducts()).filter((p) => p.slug !== product.slug);
   const others = [...rest.filter((p) => p.category === product.category), ...rest.filter((p) => p.category !== product.category)].slice(0, 8);
 
+  // The summary is already at the top, so the text below does not repeat it.
+  const about = product.description.replace(product.summary, "").trim();
+
   return (
     <>
       <div className="site-container pt-7">
         <Breadcrumb title={product.name} crumbs={[{ label: category?.name ?? "Products", href: `/products?category=${product.category}` }]} />
-        <div className="mt-6 grid items-start gap-x-14 gap-y-8 lg:grid-cols-[1.45fr_1fr]">
-          <Gallery product={product} />
+        <div className="mt-6 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div>
+            <Gallery product={product} />
+          </div>
           <div>
             <h1 className="text-[1.75rem] leading-tight">{product.name}</h1>
             <p className="mt-3 text-[1.08rem]">{product.summary}</p>
@@ -43,26 +48,25 @@ export default async function ProductPage({ params }: Props) {
               </span>
               <ArrowRight size={18} aria-hidden="true" className="text-brand transition-transform group-hover:translate-x-1" />
             </Link>
+            {product.features.length > 0 && (
+              <section aria-label="What is included" className="mt-8 rounded-2xl bg-mist p-6">
+                <h2 className="text-xl">What is included</h2>
+                <ul className="mt-4 space-y-3">
+                  {product.features.map((f) => (
+                    <li key={f} className="flex gap-3 text-ink">
+                      <Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" /> {f}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {about && (
+              <section aria-label="Description" className="mt-8">
+                <h2 className="mb-4 text-xl">About this product</h2>
+                <RichText text={about} />
+              </section>
+            )}
           </div>
-        </div>
-
-        <div className="mt-16 grid gap-x-14 gap-y-10 border-t border-line pt-12 lg:grid-cols-[1.45fr_1fr]">
-          <section aria-label="Description">
-            <h2 className="section-title mb-5">About this product</h2>
-            <RichText text={product.description} />
-          </section>
-          {product.features.length > 0 && (
-            <section aria-label="What is included" className="self-start rounded-2xl bg-mist p-7">
-              <h2 className="text-xl">What is included</h2>
-              <ul className="mt-4 space-y-3">
-                {product.features.map((f) => (
-                  <li key={f} className="flex gap-3 text-ink">
-                    <Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" /> {f}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
       </div>
       <div className="pb-20 pt-14 lg:pt-20">
