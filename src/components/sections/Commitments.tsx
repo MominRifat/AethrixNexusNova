@@ -1,4 +1,5 @@
 import { Clock, FileCode2, ShieldCheck } from "lucide-react";
+import { RiseList } from "@/components/store/RiseList";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -6,7 +7,7 @@ const ICONS = [Clock, FileCode2, ShieldCheck];
 
 export function Commitments({ className }: { className?: string }) {
   return (
-    <dl className={cn("grid gap-6 rounded-[24px] bg-ink p-6 text-white/85 md:grid-cols-3 md:gap-8 lg:p-8", className)}>
+    <RiseList as="dl" className={cn("grid gap-6 rounded-[24px] bg-ink p-6 text-white/85 md:grid-cols-3 md:gap-8 lg:p-8", className)}>
       {SITE_CONFIG.commitments.map((c, i) => {
         const Icon = ICONS[i % ICONS.length];
         return (
@@ -17,6 +18,6 @@ export function Commitments({ className }: { className?: string }) {
           </div>
         );
       })}
-    </dl>
+    </RiseList>
   );
 }

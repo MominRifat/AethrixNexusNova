@@ -8,8 +8,11 @@ import { ProductCard } from "@/components/store/ProductCard";
 import { CARD_COLUMNS } from "@/components/store/ProductRail";
 import { Rail } from "@/components/store/Rail";
 import { SectionHead } from "@/components/store/SectionHead";
+import { TalkCard } from "@/components/store/TalkCard";
 import type { Category, Product } from "@/lib/store-types";
 import { cn } from "@/lib/utils";
+
+const PICTURES: Record<string, number> = { stores: 0, systems: 1, websites: 2, academic: 3, "add-ons": 5 };
 
 /** Categories as tabs above one row of products. With a panel, the first card introduces the category. */
 export function TabbedRail({ title, categories, products, hasPanel = false }: { title: string; categories: Category[]; products: Product[]; hasPanel?: boolean }) {
@@ -56,6 +59,7 @@ export function TabbedRail({ title, categories, products, hasPanel = false }: { 
         {items.map((p) => (
           <li key={p.slug}><ProductCard product={p} /></li>
         ))}
+        <TalkCard count={items.length + (hasPanel ? 1 : 0)} picture={PICTURES[current.slug] ?? 4} />
       </Rail>
     </section>
   );

@@ -42,7 +42,7 @@ export function Header({ menu, productCategories }: { menu: MenuItem[]; productC
         <div className="hidden gap-1 xl:flex">
           <Link href="/cart" prefetch className={tool}>
             <span className="relative">
-              <ShoppingBag size={24} strokeWidth={1.8} aria-hidden="true" />
+              <ShoppingBag key={cart.length} size={24} strokeWidth={1.8} aria-hidden="true" className={cart.length > 0 ? "animate-hop" : undefined} />
               {cart.length > 0 && (
                 <span key={cart.length} aria-hidden="true" className="absolute -right-2 -top-2 grid h-[18px] min-w-[18px] animate-pop place-items-center rounded-full bg-cart px-1 text-[11px] leading-none text-white">
                   {cart.length}

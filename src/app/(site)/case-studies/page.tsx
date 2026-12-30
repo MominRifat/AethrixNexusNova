@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CaseCard } from "@/components/case-studies/CaseCard";
 import { CaseFeature } from "@/components/case-studies/CaseFeature";
 import { PageHead } from "@/components/store/PageHead";
+import { RiseList } from "@/components/store/RiseList";
 import { isConcept } from "@/lib/case-study";
 import { getProjects } from "@/lib/store";
 
@@ -32,13 +33,13 @@ export default async function CaseStudiesPage() {
               Concepts we designed
             </h2>
             <p className="mt-2 text-lg">Our own ideas, not client projects.</p>
-            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <RiseList className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {concepts.map((p) => (
                 <li key={p.slug}>
                   <CaseCard project={p} />
                 </li>
               ))}
-            </ul>
+            </RiseList>
           </section>
         )}
       </div>

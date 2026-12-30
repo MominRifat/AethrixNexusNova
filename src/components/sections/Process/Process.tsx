@@ -15,7 +15,7 @@ export function Process() {
       <RiseList className="mt-6 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4">
         {STEPS.map((step, i) => (
           <li key={step.title} className="flex flex-col">
-            <div aria-hidden="true" className="grid h-[210px] place-items-center overflow-hidden rounded-[24px] bg-brand-soft">
+            <div aria-hidden="true" data-play="" className="grid h-[210px] place-items-center overflow-hidden rounded-[24px] bg-brand-soft">
               {STEP_ART[i]}
             </div>
             <h3 className="mt-5 text-xl">

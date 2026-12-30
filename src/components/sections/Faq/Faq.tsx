@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react";
+import { RiseList } from "@/components/store/RiseList";
 import { ButtonLink } from "@/components/ui/Button";
 import { getFaqs, getSettings } from "@/lib/store";
 
@@ -22,7 +23,7 @@ export async function Faq() {
           </div>
         </div>
       </div>
-      <div>
+      <RiseList as="div">
         {faqs.map((item, i) => (
           <details key={item.id} name="faq" open={i === 0} className="faq group border-b border-line last:border-0">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-[22px] text-lg font-semibold leading-[25px] text-ink transition-colors hover:text-brand [&::-webkit-details-marker]:hidden">
@@ -32,7 +33,7 @@ export async function Faq() {
             <p className="max-w-[702px] pb-6 leading-[25.6px]">{item.answer}</p>
           </details>
         ))}
-      </div>
+      </RiseList>
     </section>
   );
 }

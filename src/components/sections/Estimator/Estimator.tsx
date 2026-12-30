@@ -7,6 +7,7 @@ import { prefillContactForm } from "@/lib/contact-prefill";
 import { subscribeEstimateType } from "@/lib/estimate-type";
 import { BUDGET_BANDS, PROJECT_TYPES, SCALE_TIERS, TIMELINE_OPTIONS, TYPICAL_DELIVERABLES } from "@/lib/estimator-config";
 import { ChoiceGroup } from "./ChoiceGroup";
+import { RollingRange } from "./RollingRange";
 
 const ICONS = { Globe, ShoppingBag, LayoutDashboard, Sparkles };
 
@@ -75,7 +76,7 @@ export function Estimator() {
             <p className="text-lg">
               {type.title}, {scale.title.toLowerCase()}
             </p>
-            <p className="mt-2 text-[clamp(1.9rem,3.6vw,3.1rem)] font-semibold leading-[1.1] tracking-tight">{range}</p>
+            <p className="mt-2 text-[clamp(1.9rem,3.6vw,3.1rem)] font-semibold leading-[1.1] tracking-tight"><RollingRange range={range} /></p>
             <p className="mt-3 text-sky">A usual starting range. We agree the final price with you after a call.</p>
           </div>
           <ul className="my-7 divide-y divide-white/20 border-y border-white/20">

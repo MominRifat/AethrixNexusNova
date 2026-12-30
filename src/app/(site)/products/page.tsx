@@ -103,7 +103,7 @@ export default async function ProductsPage({ searchParams }: Props) {
             </ButtonLink>
           </div>
         ) : (
-          <RiseList className={isList ? "space-y-4 sm:space-y-6" : "grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4"}>
+          <RiseList className={isList ? "space-y-4 sm:space-y-6" : cn("grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3", products.length !== 6 && "lg:grid-cols-4")}>
             {products.map((p) => (
               <li key={p.slug}>
                 <ProductCard product={p} layout={isList ? "list" : "grid"} />

@@ -34,7 +34,7 @@ export function MobileBar({ cartCount, isMenuOpen, onMenu, onLeave }: { cartCoun
       {LINKS.map(({ href, label, Icon }, i) => (
         <Link key={href} href={href} prefetch onClick={onLeave} aria-current={active === i ? "page" : undefined} className={cn(item, active === i ? "text-brand" : "text-ink-2")}>
           <span className={cn(iconBox, active === i && "text-white")}>
-            <Icon size={20} aria-hidden="true" />
+            <Icon key={href === "/cart" ? cartCount : 0} size={20} aria-hidden="true" className={href === "/cart" && cartCount > 0 ? "animate-hop" : undefined} />
             {href === "/cart" && cartCount > 0 && (
               <span key={cartCount} className="absolute right-1.5 top-[-3px] grid h-[18px] min-w-[18px] animate-pop place-items-center rounded-full bg-cart px-1 text-[11px] leading-none text-white ring-2 ring-paper">
                 {cartCount}
