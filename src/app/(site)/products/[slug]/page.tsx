@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, ChevronRight, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { BuyBox } from "@/components/store/BuyBox";
 import { Gallery } from "@/components/store/Gallery";
+import { Breadcrumb } from "@/components/store/PageHead";
 import { ProductRail } from "@/components/store/ProductRail";
 import { RichText } from "@/components/store/RichText";
 import { getCategories, getProduct, getProducts } from "@/lib/store";
@@ -20,26 +21,14 @@ export default async function ProductPage({ params }: Props) {
   const product = await getProduct((await params).slug);
   if (!product) notFound();
   const category = (await getCategories()).find((c) => c.slug === product.category);
-  const others = (await getProducts()).filter((p) => p.category === product.category && p.slug !== product.slug);
+  // The same category first, then the rest, so the row at the bottom is never nearly empty.
+  const rest = (await getProducts()).filter((p) => p.slug !== product.slug);
+  const others = [...rest.filter((p) => p.category === product.category), ...rest.filter((p) => p.category !== product.category)].slice(0, 8);
 
   return (
     <>
       <div className="site-container pt-7">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-[0.95rem]">
-            {[{ label: "Home", href: "/" }, { label: category?.name ?? "Products", href: `/products?category=${product.category}` }].map((c) => (
-              <li key={c.href} className="flex items-center gap-2">
-                <Link href={c.href} className="hover:text-brand hover:underline">
-                  {c.label}
-                </Link>
-                <ChevronRight size={14} aria-hidden="true" className="text-ink-3" />
-              </li>
-            ))}
-            <li aria-current="page" className="font-medium text-ink">
-              {product.name}
-            </li>
-          </ol>
-        </nav>
+        <Breadcrumb title={product.name} crumbs={[{ label: category?.name ?? "Products", href: `/products?category=${product.category}` }]} />
         <div className="mt-6 grid items-start gap-x-14 gap-y-8 lg:grid-cols-[1.45fr_1fr]">
           <Gallery product={product} />
           <div>
@@ -76,7 +65,9 @@ export default async function ProductPage({ params }: Props) {
           )}
         </div>
       </div>
-      {others.length > 0 ? <ProductRail title={`More ${category?.name.toLowerCase() ?? "products"}`} products={others} href={`/products?category=${product.category}`} /> : <div className="h-20" />}
+      <div className="pb-20 pt-14 lg:pt-20">
+        <ProductRail title="More products" products={others} href="/products" />
+      </div>
     </>
   );
 }

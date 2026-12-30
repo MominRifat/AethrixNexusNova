@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { CaseCard } from "@/components/case-studies/CaseCard";
+import { CaseFeature } from "@/components/case-studies/CaseFeature";
 import { PageHead } from "@/components/store/PageHead";
+import { isConcept } from "@/lib/case-study";
 import { getProjects } from "@/lib/store";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Case studies",
@@ -14,29 +13,35 @@ export const metadata: Metadata = {
 
 export default async function CaseStudiesPage() {
   const projects = await getProjects();
+  const work = projects.filter((p) => !isConcept(p.title));
+  const concepts = projects.filter((p) => isConcept(p.title));
   return (
     <>
-      <PageHead title="Case studies" count={projects.length} />
-      <ul className="site-container grid gap-6 pb-20 pt-9 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <li key={p.slug} className={cn(p.image && "md:col-span-2 lg:col-span-3")}>
-            <Link href={`/case-studies/${p.slug}`} className={cn("group flex h-full flex-col", p.image ? "lg:flex-row lg:items-center" : "rounded-3xl border border-line transition-colors hover:border-brand")}>
-              {p.image && (
-                <span className="relative block aspect-[783/440] overflow-hidden rounded-3xl bg-mist lg:w-[62%]">
-                  <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 780px, 100vw" className="object-cover object-left-top" />
-                </span>
-              )}
-              <span className={cn("flex flex-1 flex-col justify-center", p.image ? "pt-5 lg:pl-12 lg:pt-0" : "p-7")}>
-                <span className="text-2xl font-medium tracking-tight text-ink group-hover:text-brand">{p.title}</span>
-                <span className="mt-2 block">{p.summary}</span>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-brand">
-                  Read more <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <PageHead title="Case studies">
+        <p className="mt-3 max-w-2xl text-lg">What we built for clients, and ideas we designed ourselves to work out a hard problem.</p>
+      </PageHead>
+      <div className="site-container pb-24 pt-8">
+        <div className="grid gap-6">
+          {work.map((p, i) => (
+            <CaseFeature key={p.slug} project={p} isFirst={i === 0} />
+          ))}
+        </div>
+        {concepts.length > 0 && (
+          <section aria-labelledby="concepts" className="mt-14 first:mt-0 lg:mt-16">
+            <h2 id="concepts" className="section-title">
+              Concepts we designed
+            </h2>
+            <p className="mt-2 text-lg">Our own ideas, not client projects.</p>
+            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {concepts.map((p) => (
+                <li key={p.slug}>
+                  <CaseCard project={p} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
     </>
   );
 }

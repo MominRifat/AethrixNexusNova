@@ -101,7 +101,7 @@ export default async function HomePage() {
         <HomeBanner layout="chat" {...shared} />
         <ProductRail title="Add an assistant to these" products={from("stores", "websites", "academic", "systems")} href="/products" />
         <HomeBanner layout="switch" {...shared} />
-        <StoresWeBuilt projects={projects.filter((p) => p.image)} />
+        <StoresWeBuilt projects={projects.filter((p) => p.image && p.url)} />
         <TabbedRail title="Browse by category" categories={categories} products={products} />
         <HomeBanner layout="app" {...shared} />
         <CustomerCards reviews={reviews} />

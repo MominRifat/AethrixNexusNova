@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Commitments } from "@/components/sections/Commitments";
 import { Team } from "@/components/sections/Team/Team";
 import { PageHead } from "@/components/store/PageHead";
 import { getSettings } from "@/lib/store";
@@ -20,6 +21,9 @@ export default async function AboutPage() {
       </PageHead>
       <div className="pb-24">
         <Team />
+        <div className="site-container">
+          <Commitments className="mt-10" />
+        </div>
       </div>
     </>
   );

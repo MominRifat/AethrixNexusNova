@@ -21,7 +21,7 @@ export function BuyBox({ product }: { product: Product }) {
       {product.options.map((option, i) => (
         <fieldset key={option.name} className="mb-5">
           <legend className="mb-2 font-semibold text-ink">{option.name}</legend>
-          <div className="grid gap-2 sm:grid-cols-[repeat(auto-fit,minmax(130px,1fr))]">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(98px,1fr))] gap-2 sm:grid-cols-[repeat(auto-fit,minmax(130px,1fr))]">
             {option.choices.map((choice) => (
               <label
                 key={choice.label}

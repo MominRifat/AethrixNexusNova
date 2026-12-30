@@ -41,7 +41,7 @@ export async function Footer() {
             </a>
           ))}
         </p>
-        <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-x-8 gap-y-8 grid-cols-2 lg:grid-cols-4">
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
               <h2 className="mb-2 text-base text-white">{column.title}</h2>

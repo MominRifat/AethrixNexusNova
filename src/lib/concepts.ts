@@ -9,6 +9,7 @@ export interface Concept {
   challenge: string;
   approach: string;
   stack: string[];
+  image: string;
 }
 
 export const CONCEPTS: Concept[] = [
@@ -20,6 +21,7 @@ export const CONCEPTS: Concept[] = [
     approach:
       "Compressed models served from a CDN, with a Gemini-powered image search that matches a shopper's photo to the catalogue.",
     stack: ["Next.js", "Three.js", "Gemini", "pgvector", "PostgreSQL"],
+    image: "/work/store.webp",
   },
   {
     id: "aegis-core",
@@ -29,6 +31,7 @@ export const CONCEPTS: Concept[] = [
     approach:
       "Separation is enforced inside the database itself, with events queued so that a busy tenant doesn't slow the rest.",
     stack: ["PostgreSQL", "Kafka", "Go", "Kubernetes"],
+    image: "/work/tenants.webp",
   },
   {
     id: "agrosense-edge",
@@ -38,5 +41,6 @@ export const CONCEPTS: Concept[] = [
     approach:
       "Vision and voice models run on a small device in the field and sync results when a connection appears.",
     stack: ["YOLO", "Whisper", "NVIDIA Jetson", "LoRaWAN", "MQTT"],
+    image: "/work/farm.webp",
   },
 ];

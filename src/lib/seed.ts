@@ -201,16 +201,25 @@ export async function seed(client: Client) {
         ],
       },
       ...CONCEPTS.map((c, i) => ({
-        sql: `INSERT INTO projects (slug, title, summary, body, sort) VALUES (?, ?, ?, ?, ?)`,
+        sql: `INSERT INTO projects (slug, title, summary, body, image, sort) VALUES (?, ?, ?, ?, ?, ?)`,
         args: [
           c.id,
           `${c.title} (concept)`,
           c.summary,
           `This is a design of our own, made to work out a hard problem. It is not a client project.\n\n## The problem\n\n${c.challenge}\n\n## Our approach\n\n${c.approach}\n\n## Built with\n\n${c.stack.join(", ")}`,
+          c.image,
           i + 1,
         ],
       })),
     ],
+    "write"
+  );
+}
+
+/** Gives the concepts their picture in a database made before the pictures existed. One already chosen in the admin panel stays. */
+export async function seedConceptImages(client: Client) {
+  await client.batch(
+    CONCEPTS.map((c) => ({ sql: "UPDATE projects SET image = ? WHERE slug = ? AND image = ''", args: [c.image, c.id] })),
     "write"
   );
 }

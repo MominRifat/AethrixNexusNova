@@ -26,7 +26,7 @@ export function Announcement({ message, label, href }: { message: string; label:
   if (!message || closed === message) return null;
   return (
     <div role="region" aria-label="Announcement" className="on-ink relative flex h-11 items-center gap-3 bg-ink pl-5 pr-14 text-sm font-semibold text-white xl:h-10 xl:justify-center xl:pl-14">
-      <span className="truncate">{message}</span>
+      <span className={label && href ? "hidden truncate sm:block" : "truncate"}>{message}</span>
       {label && href && (
         <Link href={href} className="shrink-0 underline underline-offset-4 hover:no-underline">
           {label}

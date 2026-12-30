@@ -2,7 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useState } from "react";
 import Link from "next/link";
-import { CircleCheck, ShoppingBag, Trash2 } from "lucide-react";
+import { CircleCheck, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { placeOrder, type OrderState } from "@/app/(site)/actions";
 import { Price } from "@/components/store/Price";
 import { ProductCover } from "@/components/store/ProductCover";
@@ -92,6 +92,9 @@ export function CartView({ products }: { products: Product[] }) {
             </li>
           ))}
         </ul>
+        <ButtonLink href="/products" variant="soft" className="mt-4 w-full">
+          <Plus size={18} aria-hidden="true" /> Add another product
+        </ButtonLink>
         <div className="flex items-baseline justify-between py-5 text-ink">
           <span className="text-lg font-semibold">Starting total</span>
           <span className="text-[1.7rem] font-semibold leading-none">

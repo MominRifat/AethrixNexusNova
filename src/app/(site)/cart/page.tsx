@@ -12,7 +12,9 @@ export default async function CartPage() {
     <>
       <PageHead title="Cart" />
       <CartView products={products} />
-      <ProductRail title="Featured products" products={products.filter((p) => p.featured)} href="/products" />
+      <div className="pb-14">
+        <ProductRail title="Featured products" products={products.filter((p) => p.featured)} href="/products" />
+      </div>
     </>
   );
 }

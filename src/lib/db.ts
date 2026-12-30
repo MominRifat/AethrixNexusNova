@@ -2,7 +2,7 @@ import "server-only";
 import { mkdirSync } from "node:fs";
 import { createClient, type Client, type InArgs, type Row } from "@libsql/client";
 import { hashPassword } from "./password";
-import { seed, seedBanners, seedLogos } from "./seed";
+import { seed, seedBanners, seedConceptImages, seedLogos } from "./seed";
 
 /**
  * One database for everything. Locally it is a file in ./data. In production set DATABASE_URL and
@@ -128,6 +128,7 @@ async function connect(): Promise<Client> {
   // Added later, so databases that already exist get it too.
   if (await claim("seeded-logos")) await seedLogos(client);
   if (await claim("seeded-banners")) await seedBanners(client);
+  if (await claim("seeded-concept-images")) await seedConceptImages(client);
   await createFirstAdmin(client);
   return client;
 }
