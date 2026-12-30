@@ -25,7 +25,7 @@ export function BuyBox({ product }: { product: Product }) {
             {option.choices.map((choice) => (
               <label
                 key={choice.label}
-                className="relative flex min-h-[76px] cursor-pointer flex-col justify-center rounded-[10px] border border-[#c9d1e0] px-3 py-2 text-[15px] max-[350px]:px-2 leading-tight text-ink transition-colors hover:border-brand has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+                className="relative flex min-h-[54px] cursor-pointer flex-col justify-center rounded-[10px] border border-[#c9d1e0] px-2.5 py-1.5 text-[15px] sm:px-3.5 leading-tight text-ink transition-colors hover:border-brand has-checked:border-brand has-checked:bg-brand-soft has-checked:shadow-[inset_0_0_0_1px_var(--color-brand)] has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
               >
                 <input
                   type="radio"
@@ -34,8 +34,8 @@ export function BuyBox({ product }: { product: Product }) {
                   onChange={() => setChoices(choices.map((c, n) => (n === i ? choice.label : c)))}
                   className="peer sr-only"
                 />
-                <Check size={16} aria-hidden="true" strokeWidth={2.6} className="absolute right-2 top-2 hidden text-brand peer-checked:block" />
-                <span className="pr-3">{choice.label}</span>
+                <Check size={16} aria-hidden="true" strokeWidth={2.6} className="absolute right-3 top-1/2 hidden -translate-y-1/2 text-brand sm:peer-checked:block" />
+                <span className="sm:pr-4">{choice.label}</span>
                 {choice.add > 0 && <span className="mt-0.5 whitespace-nowrap text-sm text-ink-3">+{taka(choice.add)}</span>}
               </label>
             ))}

@@ -32,7 +32,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <div className="site-container pt-7">
         <Breadcrumb title={product.name} crumbs={[{ label: category?.name ?? "Products", href: `/products?category=${product.category}` }]} />
-        <div className="mt-6 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="mt-6 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <div>
             <Gallery product={product} />
           </div>
