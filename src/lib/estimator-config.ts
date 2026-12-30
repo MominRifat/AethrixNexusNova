@@ -37,33 +37,33 @@ export interface BudgetBandOption {
 export const PROJECT_TYPES: ProjectTypeOption[] = [
   {
     id: "business-website",
-    title: "Modern Business & Corporate Website",
+    title: "Business website",
     tagline:
-      "Fast, SEO-optimized corporate web presence with responsive layouts, CMS blog & inquiry lead forms.",
+      "A fast site for your business, with a blog and enquiry form, ready for Google search.",
     iconName: "Globe",
     baseRange: "৳20,000 – ৳35,000",
   },
   {
     id: "ecommerce-store",
-    title: "E-Commerce & Online Store",
+    title: "Online store",
     tagline:
-      "Headless store with payment gateways (bKash, Nagad, Cards), product inventory, order webhooks & instant checkout.",
+      "Products, stock, orders, and checkout with bKash, Nagad and cards.",
     iconName: "ShoppingBag",
     baseRange: "৳35,000 – ৳55,000",
   },
   {
     id: "custom-webapp",
-    title: "Custom Web App & Management Portal",
+    title: "Management system or web app",
     tagline:
-      "Role-based admin dashboard, automated workflows, custom database, user auth & third-party API integrations.",
+      "School, clinic, POS, HR or your own process, with staff logins and reports.",
     iconName: "LayoutDashboard",
     baseRange: "৳55,000 – ৳80,000",
   },
   {
     id: "ai-3d-platform",
-    title: "AI-Powered & 3D Interactive Platform",
+    title: "AI or 3D product",
     tagline:
-      "Intelligent conversational AI agents, hardware-accelerated 3D WebGL viewports & smart enterprise automation.",
+      "AI assistants, automation, or interactive 3D in the browser.",
     iconName: "Sparkles",
     baseRange: "৳80,000 – ৳100,000+",
   },
@@ -72,32 +72,32 @@ export const PROJECT_TYPES: ProjectTypeOption[] = [
 export const SCALE_TIERS: ScaleTierOption[] = [
   {
     id: "mvp",
-    title: "Standard Launch (Core Architecture)",
+    title: "Standard",
     badge: "Stage 01",
-    description: "Clean modern design, full mobile responsiveness, fast edge loading, and core essential features.",
+    description: "The essentials, done well, on every screen size.",
     multiplier: 1.0,
   },
   {
     id: "growth",
-    title: "Growth Platform (Advanced Features)",
+    title: "Growth",
     badge: "Stage 02",
-    description: "Custom admin panel, automated notifications, payment gateway reconciliation, and SEO optimization.",
+    description: "Adds a custom admin panel, automatic notifications and SEO work.",
     multiplier: 1.4,
   },
   {
     id: "enterprise",
-    title: "Full-Scale Enterprise (High Availability)",
+    title: "Full scale",
     badge: "Stage 03",
-    description: "High-traffic surge architecture, multi-tiered security, real-time analytics, and 24/7 dedicated support.",
+    description: "Built for heavy traffic, with extra security, live analytics and dedicated support.",
     multiplier: 1.8,
   },
 ];
 
 export const TIMELINE_OPTIONS: TimelineOption[] = [
-  { id: "2-3-weeks", title: "2 – 3 Weeks", tagline: "Fast Sprint Track" },
-  { id: "4-6-weeks", title: "4 – 6 Weeks", tagline: "Standard Production Horizon" },
-  { id: "2-3-months", title: "2 – 3 Months", tagline: "Comprehensive Full-Stack" },
-  { id: "flexible", title: "Flexible Horizon", tagline: "Phased Milestone Delivery" },
+  { id: "2-3-weeks", title: "2–3 weeks", tagline: "Fast Sprint Track" },
+  { id: "4-6-weeks", title: "4–6 weeks", tagline: "Standard Production Horizon" },
+  { id: "2-3-months", title: "2–3 months", tagline: "Comprehensive Full-Stack" },
+  { id: "flexible", title: "Flexible", tagline: "Phased Milestone Delivery" },
 ];
 
 export const BUDGET_BANDS: BudgetBandOption[] = [
@@ -128,9 +128,9 @@ export const BUDGET_BANDS: BudgetBandOption[] = [
 ];
 
 export const TYPICAL_DELIVERABLES = [
-  "Modern responsive UI/UX tailored for desktop, tablet, and mobile devices",
-  "Zero-technical-debt clean source code with 100% complete IP ownership",
-  "Sub-second page load times with global Edge CDN caching & optimization",
-  "Secure payment gateway & webhook integrations (bKash, Nagad, SSLCommerz)",
-  "Full deployment on production server, SSL certificate, and domain configuration",
+  "Design for desktop, tablet and phone",
+  "Full source code, owned by you",
+  "Speed optimisation and CDN caching",
+  "Payment setup if you need it (bKash, Nagad, SSLCommerz)",
+  "Launch, domain and SSL setup",
 ];

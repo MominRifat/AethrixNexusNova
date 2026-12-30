@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local leads database (tracked for collaboration)
 !leads.ndjson
+
+# local database (products, orders, admin login)
+/data/

@@ -2,83 +2,35 @@ import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "ghost";
-  size?: "sm" | "md" | "lg";
-  href?: string;
-  external?: boolean;
-  children: React.ReactNode;
+const variants = {
+  brand: "bg-brand text-white hover:bg-brand-deep",
+  white: "bg-white text-brand-deep hover:bg-brand-soft",
+  outline: "border-[1.5px] border-current hover:bg-white/15",
+  cart: "bg-cart text-white hover:bg-cart-deep",
+  line: "border border-[#c9d1e0] bg-paper text-brand hover:border-brand hover:bg-brand-soft",
+  soft: "bg-brand-soft text-brand-deep hover:bg-line",
+} as const;
+
+interface ButtonStyle {
+  variant?: keyof typeof variants;
+  className?: string;
 }
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  (
-    {
-      variant = "primary",
-      size = "md",
-      href,
-      external,
-      className,
-      children,
-      ...props
-    },
-    ref
-  ) => {
-    const baseStyles =
-      "inline-flex items-center justify-center font-sans tracking-tight select-none cursor-pointer transition-[transform,opacity,background-color,border-color,color] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd426] focus-visible:ring-offset-[3px] focus-visible:ring-offset-[#0a0805] disabled:pointer-events-none disabled:opacity-50";
+const base =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-center text-[15px] font-semibold leading-tight transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55";
 
-    const variantStyles = {
-      primary:
-        "bg-[#ffd426] text-[#1a1305] font-semibold shadow-[0_2px_14px_rgba(255,212,38,0.16)] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.99]",
-      ghost:
-        "bg-transparent text-[#f5f3ee] border border-white/[0.14] hover:bg-[rgba(255,212,38,0.12)] hover:border-[#ffd426]/40 hover:text-[#ffd426] hover:-translate-y-[1px] active:translate-y-0",
-    };
+export function Button({
+  variant = "brand",
+  className,
+  ...props
+}: ButtonStyle & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return <button type="button" className={cn(base, variants[variant], className)} {...props} />;
+}
 
-    const sizeStyles = {
-      sm: "h-9 px-3.5 text-xs rounded-[10px] gap-1.5",
-      md: "h-11 px-5 text-sm rounded-[10px] gap-2",
-      lg: "h-13 px-6 text-base rounded-[16px] gap-2.5",
-    };
-
-    const combinedClassName = cn(
-      baseStyles,
-      variantStyles[variant],
-      sizeStyles[size],
-      className
-    );
-
-    if (href) {
-      if (external) {
-        return (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={combinedClassName}
-            {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
-          >
-            {children}
-          </a>
-        );
-      }
-
-      return (
-        <Link
-          href={href}
-          className={combinedClassName}
-          {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
-        >
-          {children}
-        </Link>
-      );
-    }
-
-    return (
-      <button ref={ref} className={combinedClassName} {...props}>
-        {children}
-      </button>
-    );
-  }
-);
-
-Button.displayName = "Button";
+export function ButtonLink({
+  variant = "brand",
+  className,
+  ...props
+}: ButtonStyle & React.ComponentProps<typeof Link>) {
+  return <Link className={cn(base, variants[variant], className)} {...props} />;
+}

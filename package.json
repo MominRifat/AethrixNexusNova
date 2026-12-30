@@ -6,9 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "admin:create": "node scripts/create-admin.mjs"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@types/three": "^0.187.0",
@@ -20,6 +22,7 @@
     "nodemailer": "^10.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.0",
     "three": "^0.187.0",
     "zod": "^4.6.7"
@@ -33,7 +36,6 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "postcss": "^8.5.32",
-    "sharp": "^0.35.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

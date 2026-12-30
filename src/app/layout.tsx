@@ -1,54 +1,43 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { Google_Sans_Flex, Hind_Siliguri } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const googleSans = Google_Sans_Flex({ variable: "--font-google-sans", subsets: ["latin"], display: "swap" });
+// Bangla text and the taka sign fall through to Hind Siliguri.
+const hind = Hind_Siliguri({
+  variable: "--font-hind",
+  subsets: ["bengali"],
+  weight: ["400", "600"],
   display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
+  preload: false,
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0a0805",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aethrixnexusnova.vercel.app"),
   title: {
-    default: "Aethrix Nexus Nova | Enterprise AI, 3D Web & Resilient Architecture",
+    default: "Aethrix Nexus Nova | E-commerce, Management Systems & Software in Dhaka",
     template: "%s | Aethrix Nexus Nova",
   },
-  description:
-    "Engineering Intelligent Realities for the Enterprise Era. Pioneering autonomous AI systems, immersive 60-120 FPS 3D spatial web platforms, and zero-downtime distributed cloud architectures.",
+  description: "IT services for businesses in Bangladesh: e-commerce with bKash and Nagad, school, clinic, POS and HR management systems, websites, apps, AI and hosting.",
   keywords: [
-    "Enterprise AI",
-    "Deep RAG Pipelines",
-    "Three.js Spatial Web",
-    "WebGL 3D",
-    "Distributed Systems",
-    "Autonomous Agents",
-    "Zero-Downtime Cloud",
-    "Next.js 16 Enterprise",
+    "web design Dhaka",
+    "website development Bangladesh",
+    "ecommerce website Bangladesh",
+    "bKash payment website",
+    "custom software Dhaka",
+    "school management system",
+    "POS and inventory software",
+    "IT company Bangladesh",
+    "web app development",
+    "AI chatbot Bangla",
+    "3D website",
   ],
   authors: [{ name: "Aethrix Nexus Nova Engineering" }],
   creator: "Aethrix Nexus Nova",
@@ -58,31 +47,26 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://aethrixnexusnova.vercel.app",
     siteName: "Aethrix Nexus Nova",
-    title: "Aethrix Nexus Nova | Enterprise IT & AI Architecture",
-    description:
-      "Engineering Intelligent Realities for the Enterprise Era. Autonomous AI systems, 3D spatial web & resilient cloud platforms.",
+    title: "Aethrix Nexus Nova | E-commerce, Management Systems & Software in Dhaka",
+    description: "IT services for businesses in Bangladesh: e-commerce with bKash and Nagad, school, clinic, POS and HR management systems, websites, apps, AI and hosting.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Aethrix Nexus Nova Enterprise AI Architecture",
+        alt: "Aethrix Nexus Nova. Software that runs your whole business.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aethrix Nexus Nova | Enterprise AI & 3D Web Architecture",
-    description:
-      "Engineering Intelligent Realities for the Enterprise Era. Autonomous AI systems, 3D spatial web & resilient cloud platforms.",
+    title: "Aethrix Nexus Nova | E-commerce, Management Systems & Software in Dhaka",
+    description: "IT services for businesses in Bangladesh: e-commerce with bKash and Nagad, school, clinic, POS and HR management systems, websites, apps, AI and hosting.",
     images: ["/opengraph-image"],
     creator: "@AethrixNova",
   },
@@ -96,14 +80,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  icons: {
-    icon: [
-      { url: "/icon-v3.png" },
-      { url: "/icon.svg" },
-      { url: "/favicon-v3.ico" },
-    ],
-    apple: "/apple-icon.png",
   },
   verification: {
     google: "5BpQIi6ny1LrY051hPFSuJDeb7onsiU46NZjqGoYSyA",
@@ -120,11 +96,10 @@ export default function RootLayout({
     "@type": "Organization",
     name: SITE_CONFIG.brandName,
     url: "https://aethrixnexusnova.vercel.app",
-    logo: "https://aethrixnexusnova.vercel.app/brand-logo-v3.png",
+    logo: "https://aethrixnexusnova.vercel.app/logo-mark.png",
     description: SITE_CONFIG.tagline,
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: SITE_CONFIG.contactPhone,
       contactType: "customer service",
       email: SITE_CONFIG.contactEmail,
     },
@@ -133,28 +108,26 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} dark`}
+      className={`${googleSans.variable} ${hind.variable}`}
     >
       <head>
         <meta name="google-site-verification" content="5BpQIi6ny1LrY051hPFSuJDeb7onsiU46NZjqGoYSyA" />
-        <link rel="icon" href="/icon-v3.png" type="image/png" sizes="256x256" />
-        <link rel="icon" href="/favicon-v3.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/apple-icon.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#0a0805] text-[#f5f3ee] antialiased selection:bg-[#ffd426]/20 selection:text-[#ffd426]">
+      {/* Browser extensions such as ColorZilla add attributes to body before React loads. */}
+      <body suppressHydrationWarning>
         {/* Skip to Main Content Link for Keyboard Accessibility */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffd426] focus:text-[#0a0805] focus:font-mono focus:text-xs focus:font-bold focus:rounded-lg focus:shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#0a0805]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>
 
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        {children}
       </body>
     </html>
   );

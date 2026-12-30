@@ -51,7 +51,7 @@ function QuantumCore() {
       <mesh ref={coreRef}>
         <icosahedronGeometry args={[0.55, 1]} />
         <meshStandardMaterial
-          color="#ffd426"
+          color="#ffc21a"
           emissive="#ff9f1c"
           emissiveIntensity={1.2}
           roughness={0.15}
@@ -64,7 +64,7 @@ function QuantumCore() {
       <mesh ref={glowRef}>
         <sphereGeometry args={[0.72, 24, 24]} />
         <meshBasicMaterial
-          color="#ffd426"
+          color="#ffc21a"
           transparent
           opacity={0.18}
           blending={THREE.AdditiveBlending}
@@ -138,7 +138,7 @@ function NeuralLattice() {
       {/* Synaptic Wireframe Lines */}
       <lineSegments geometry={linesGeom}>
         <lineBasicMaterial
-          color="#ffd426"
+          color="#ffc21a"
           transparent
           opacity={0.42}
           blending={THREE.AdditiveBlending}
@@ -150,7 +150,7 @@ function NeuralLattice() {
         <mesh key={idx} position={pos}>
           <sphereGeometry args={[0.042, 12, 12]} />
           <meshBasicMaterial
-            color={idx % 2 === 0 ? "#ffd426" : "#ff9f1c"}
+            color={idx % 2 === 0 ? "#ffc21a" : "#ff9f1c"}
             transparent
             opacity={0.9}
           />
@@ -183,7 +183,7 @@ function OrbitalRings() {
       <mesh ref={ring1Ref} rotation={[Math.PI / 4, Math.PI / 6, 0]}>
         <torusGeometry args={[2.15, 0.012, 16, 100]} />
         <meshBasicMaterial
-          color="#ffd426"
+          color="#ffc21a"
           transparent
           opacity={0.35}
           blending={THREE.AdditiveBlending}
@@ -211,7 +211,7 @@ function DustParticles({ count = 320 }: { count?: number }) {
   const [positions, colors] = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const amberColor = new THREE.Color("#ffd426");
+    const amberColor = new THREE.Color("#ffc21a");
     const emberColor = new THREE.Color("#ff9f1c");
     const whiteStar = new THREE.Color("#ffffff");
 
@@ -268,7 +268,7 @@ export default function NeuralCoreScene({
   isInView = true,
 }: NeuralCoreSceneProps) {
   return (
-    <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[440px] xl:h-[480px] max-h-[56vh] select-none touch-pan-y">
+    <div className="relative h-full w-full select-none touch-pan-y">
       <Canvas
         camera={{ position: [0, 0, 7.2], fov: 42 }}
         dpr={[1, 1.5]}
@@ -281,10 +281,10 @@ export default function NeuralCoreScene({
         style={{ touchAction: "pan-y" }}
       >
         {/* Warm Ambient & Focus Lighting */}
-        <ambientLight color="#ffd426" intensity={0.4} />
+        <ambientLight color="#ffc21a" intensity={0.4} />
         <pointLight position={[5, 5, 5]} color="#ffffff" intensity={2.8} />
         <pointLight position={[-5, -4, -4]} color="#ff9f1c" intensity={2.2} />
-        <pointLight position={[0, -4, 4]} color="#ffd426" intensity={1.8} />
+        <pointLight position={[0, -4, 4]} color="#ffc21a" intensity={1.8} />
 
         {/* Subtle environment reflections */}
         <Environment preset="city" environmentIntensity={0.25} />

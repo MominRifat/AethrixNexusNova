@@ -13,6 +13,11 @@ services:
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - DJANGO_LEAD_ENDPOINT=${DJANGO_LEAD_ENDPOINT:-}
       - DJANGO_LEAD_TOKEN=${DJANGO_LEAD_TOKEN:-}
+    volumes:
+      - site_data:/app/data
     env_file:
       - path: .env
         required: false
+
+volumes:
+  site_data:

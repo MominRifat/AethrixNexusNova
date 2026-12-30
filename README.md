@@ -1,8 +1,8 @@
-# Aethrix Nexus Nova — Enterprise IT & AI Systems Architecture
+# Aethrix Nexus Nova
 
-An elite B2B enterprise software engineering platform engineered with **Next.js 16 (App Router, Turbopack)**, **React 19**, **Three.js / React Three Fiber**, and **Tailwind CSS v4**.
+Company website and store for our IT services, with an admin panel. Built with Next.js 16, React 19, Tailwind CSS 4, Three.js and SQLite (libSQL).
 
-Designed with the **Obsidian Amber** aesthetic strictly adhering to enterprise design principles: dark obsidian canvas (`#0a0805`), precision amber accents (`#ffd426`, `#ff9f1c`), Space Grotesk typography, and 60-120 FPS hardware acceleration.
+Design rules are in `PROJECT_RULES.md`; colours and motion are in `src/app/globals.css`.
 
 ---
 
@@ -16,7 +16,7 @@ Designed with the **Obsidian Amber** aesthetic strictly adhering to enterprise d
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd "IT Farm Website"
+cd AethrixNexusNova
 
 # Install dependencies
 npm install
@@ -45,76 +45,55 @@ npm run start
 
 ---
 
-## 📁 Project Architecture & Directory Layout
+## Admin panel
+
+Create your login once. It asks for an email and a password:
+
+```bash
+npm run admin:create
+```
+
+Then open [http://localhost:3000/admin](http://localhost:3000/admin). Run the same command again to reset a forgotten password.
+
+From the panel you can manage orders, messages, products, categories, the home slider, home banners, services, case studies, moving logos, reviews, questions, team and site settings.
+
+### Database
+
+On your own computer everything is saved in `data/aethrix.db`. That file is not in git.
+
+Vercel wipes its disk, so a hosted database is required there:
+
+1. In the Vercel project open **Storage**, add **Turso** and connect it. It fills in `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` by itself. (Any other libSQL database works too: set `DATABASE_URL` and `DATABASE_AUTH_TOKEN`.)
+2. Under **Settings > Environment Variables** add `ADMIN_EMAIL`, `ADMIN_PASSWORD` (at least 10 characters), `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD`.
+3. Redeploy. Tables, first content and the admin login are made on the first visit. Then remove `ADMIN_PASSWORD`.
+
+Until a database or email is connected, the forms tell visitors to email you instead of losing their message.
+
+Every push to `main` is put live by Vercel.
+
+With Docker, the database stays in the `site_data` volume.
+
+---
+
+## Where things are
 
 ```text
-├── public/                     # Static assets (brand logo mark, images)
-├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   │   ├── architect/      # Server-side Gemini & Mock Solution Architect API
-│   │   │   └── lead/           # Lead ingestion API (Django forwarder & ndjson logger)
-│   │   ├── design-system/      # Visual system test route (palettes, typography, cards)
-│   │   ├── layout.tsx          # Root layout, fonts, JSON-LD Schema, SEO metadata
-│   │   ├── page.tsx            # Full landing page assembly
-│   │   ├── opengraph-image.tsx # Dynamic OpenGraph social card generator
-│   │   ├── robots.ts           # Dynamic robots.txt
-│   │   └── sitemap.ts          # Dynamic sitemap.xml
-│   ├── components/
-│   │   ├── layout/             # Navbar (auto-hide/reveal) & Footer
-│   │   ├── providers/          # Smooth scroll provider (Lenis)
-│   │   ├── sections/
-│   │   │   ├── Hero/           # Step 2: Hero section & trust benchmark strip
-│   │   │   ├── Expertise/      # Step 3A: 12-col bento grid & 4 pure SVG visuals
-│   │   │   ├── Tech/           # Step 3B: Dual infinite marquee & filterable radar
-│   │   │   ├── Work/           # Step 4A: Featured case studies, 3D tilt, SVG modal
-│   │   │   ├── Process/        # Step 4B: Sticky-scroll timeline & 4 mini-visuals
-│   │   │   ├── Lab/            # Step 5: Terminal console, dynamic SVG topology
-│   │   │   ├── Estimator/      # Step 6A: 4-step scope & budget configurator
-│   │   │   └── Contact/        # Step 6B: Direct commitments & lead form
-│   │   ├── three/              # Three.js Neural Architecture Core & static fallbacks
-│   │   └── ui/                 # Atomic design primitives (Button, Card, Badge, Section, Reveal)
-│   └── lib/
-│       ├── architect/          # AI types, Zod schemas, deterministic mock provider
-│       ├── case-studies.ts     # Reference case studies & SVG circuit flow topologies
-│       ├── contact-prefill.ts  # Shared pre-fill bridge for Lab & Estimator
-│       ├── estimator-config.ts # Budget bands, scale tiers, milestone horizons
-│       ├── site-config.ts      # Direct company commitments, emails, calendar URLs
-│       ├── tech-data.ts        # 24 enterprise technologies & radar proficiency data
-│       └── utils.ts            # ClassName merge utility (cn)
-├── .env.example                # Sample environment variables
-├── Dockerfile                  # Multi-stage production container
-├── docker-compose.yml          # Container composition file
-├── DEPLOY.md                   # Full deployment manual (Vercel & VPS)
-└── PROJECT_RULES.md            # Governing architecture rules & palette specifications
+src/app/(site)/        Public pages: home, products, cart, services, case studies, about, contact
+src/app/admin/         Admin pages and their server actions
+src/app/media/         Pictures uploaded in the admin panel
+src/components/store/  Slider, product cards, gallery, filters
+src/components/admin/  Admin forms and menu
+src/lib/db.ts          Tables and queries
+src/lib/seed.ts        First content for an empty database
+src/lib/auth.ts        Login, sessions, passwords
+src/lib/admin/         Which fields each admin section has
 ```
 
 ---
 
-## ⚙️ How to Customize Business Data
+## Still edited in code
 
-All copy and credentials are decoupled into typed configuration files. Editing these files updates the entire website instantly:
-
-### 1. Company Information, Commitments & Calendar
-Edit `src/lib/site-config.ts`:
-* `contactEmail`: Official enterprise inquiries email.
-* `contactPhone`: Official business phone number.
-* `officeLocation`: Corporate office addresses.
-* `commitments`: Key SLA statements (e.g. Mutual NDA, 24-hr response).
-* `calendarUrl`: Link to your team's Google Calendar, Cal.com, or Calendly.
-
-### 2. Technology Stack & Radar Depth
-Edit `src/lib/tech-data.ts`:
-* Add or remove technologies from `TECH_STACK`.
-* Assign categories (`ai`, `spatial`, `backend`, `edge`) and proficiency depth ratings (1 to 3 dots).
-
-### 3. Case Studies & Architecture Blueprints
-Edit `src/lib/case-studies.ts`:
-* Replace concept/reference data with verified production client case studies.
-* Update headline, summary, tags, and 3 KPI metrics per study.
-* Adjust SVG node coordinates (`nodes`) and circuit paths (`pathD`, `branchPathD`).
-
-### 4. Project Estimator & Budget Ranges
+### Project estimator & Budget Ranges
 Edit `src/lib/estimator-config.ts`:
 * Customize project categories in `PROJECT_TYPES`.
 * Update scale multipliers in `SCALE_TIERS`.

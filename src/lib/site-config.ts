@@ -1,37 +1,32 @@
-/**
- * Site Configuration & Enterprise Metadata
- *
- * All contact details, commitments, and calendar booking links are configurable here.
- */
-
+/** Contact details and commitments shown across the site. */
 export const SITE_CONFIG = {
   brandName: "Aethrix Nexus Nova",
-  tagline: "Engineering Intelligent Realities for the Enterprise Era",
-  
-  // Contact & Delivery Coordinates
+  tagline: "E-commerce, management systems and software, built in Dhaka.",
   contactEmail: "mominrifat8@gmail.com",
-  contactPhone: "+1 (888) 492-NOVA",
   officeLocation: "Dhanmondi, Dhaka",
 
-  // Enterprise Commitments
-  commitments: [
-    {
-      id: "nda",
-      title: "Mutual NDA Available",
-      description: "Standard bilateral non-disclosure agreement provided prior to technical discovery.",
-    },
-    {
-      id: "sla",
-      title: "Guaranteed 24-Hour Response",
-      description: "Direct outreach from our Principal Solution Architects within 1 business day.",
-    },
-    {
-      id: "ip",
-      title: "100% IP & Source Ownership",
-      description: "All client architectures, models, and source code transfer upon completion.",
-    },
+  /**
+   * Digits only with country code, e.g. "8801XXXXXXXXX".
+   * WhatsApp buttons appear on the site as soon as this is filled in.
+   */
+  whatsappNumber: "",
+
+  /** Your own booking page (Google Appointment Schedule, Cal.com…). Hidden while empty. */
+  calendarUrl: "",
+
+  facts: [
+    { value: "2+", label: "years building" },
+    { value: "15+", label: "projects completed" },
+    { value: "10+", label: "clients" },
   ],
 
-  // Calendar Booking URL Placeholder
-  calendarUrl: "https://calendar.google.com/calendar",
+  commitments: [
+    { title: "A reply within 24 hours", description: "From the person who will build it, not a sales desk." },
+    { title: "You own everything", description: "Design, source code and accounts are handed over when we finish." },
+    { title: "NDA if you need one", description: "We can sign a mutual NDA before you share details." },
+  ],
 };
+
+export function whatsappLink(number: string): string | null {
+  return number ? `https://wa.me/${number}` : null;
+}
