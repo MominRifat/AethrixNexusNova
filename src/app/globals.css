@@ -1435,3 +1435,33 @@ section[id] {
     opacity: 1;
   }
 }
+
+/* Moving between pages: a line answers the click, then the page fades in. It never starts from blank. */
+.page-in {
+  animation: page-in 0.2s ease-out backwards;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0.4;
+  }
+}
+
+.page-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: var(--color-brand);
+  transform-origin: left;
+  animation: page-progress 8s cubic-bezier(0.08, 0.82, 0.17, 1) 0.08s both;
+}
+
+@keyframes page-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.94);
+  }
+}

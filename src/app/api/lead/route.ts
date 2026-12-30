@@ -10,7 +10,7 @@ import { isTemporaryDatabase, run } from "@/lib/db";
 const LeadSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100),
   email: z.string().email("Invalid email address").max(120),
-  company: z.string().min(2, "Company name is required").max(120),
+  company: z.string().trim().max(120).optional(),
   scope: z.string().min(10, "Please provide brief details on your project scope").max(2000),
   budget: z.string().optional(),
   honeypot: z.string().optional(), // Bot trap: must be empty
@@ -322,7 +322,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { name, email, company, scope, budget, honeypot } = parseResult.data;
+    const { name, email, scope, budget, honeypot } = parseResult.data;
+    const company = parseResult.data.company ?? "";
+    const project = company || "your project";
 
     // 3. Honeypot check: If filled, silently acknowledge to mislead bots
     if (honeypot && honeypot.trim().length > 0) {
@@ -377,7 +379,7 @@ export async function POST(req: NextRequest) {
 
     const clientHtml = buildClientConfirmationEmailHtml({
       name,
-      company,
+      company: project,
       scope,
       budget: leadPayload.budget,
       ticketId,
@@ -417,7 +419,7 @@ export async function POST(req: NextRequest) {
           from: `"Aethrix Nexus Nova" <${smtpUser}>`,
           to: adminEmail,
           replyTo: `"${name}" <${email}>`,
-          subject: `[Lead Notification] ${name} from ${company} - Ref: ${ticketId}`,
+          subject: `[Lead Notification] ${name}${company ? ` from ${company}` : ""} - Ref: ${ticketId}`,
           text: `New Lead:\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nBudget: ${leadPayload.budget}\nScope:\n${scope}\nReceived: ${leadPayload.timestamp}\nIP: ${ip}\nRef: ${ticketId}`,
           html: adminHtml,
           attachments,
@@ -432,7 +434,7 @@ export async function POST(req: NextRequest) {
             to: email,
             replyTo: adminEmail,
             subject: `Consultation Received // Aethrix Nexus Nova [Ref: ${ticketId}]`,
-            text: `Dear ${name},\n\nThank you for reaching out to Aethrix Nexus Nova. We have received your technical brief for ${company}.\n\nGuaranteed 24-Hour SLA: Our senior solution architects are reviewing your specifications and will reach out within 24 hours.\n\nTicket Reference: ${ticketId}\nBudget: ${leadPayload.budget}\nScope: ${scope}\n\nCoordinates: Dhanmondi, Dhaka | Direct: mominrifat8@gmail.com`,
+            text: `Dear ${name},\n\nThank you for reaching out to Aethrix Nexus Nova. We have received your technical brief for ${project}.\n\nGuaranteed 24-Hour SLA: Our senior solution architects are reviewing your specifications and will reach out within 24 hours.\n\nTicket Reference: ${ticketId}\nBudget: ${leadPayload.budget}\nScope: ${scope}\n\nCoordinates: Dhanmondi, Dhaka | Direct: mominrifat8@gmail.com`,
             html: clientHtml,
             attachments,
           });
@@ -454,7 +456,7 @@ export async function POST(req: NextRequest) {
           body: JSON.stringify({
             from: "Aethrix Nexus Nova <onboarding@resend.dev>",
             to: adminEmail,
-            subject: `[Lead Notification] ${name} (${company}) [Ref: ${ticketId}]`,
+            subject: `[Lead Notification] ${name}${company ? ` (${company})` : ""} [Ref: ${ticketId}]`,
             html: adminHtml,
           }),
         });

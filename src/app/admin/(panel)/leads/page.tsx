@@ -19,7 +19,7 @@ export default async function LeadsPage() {
               <div>
                 <h2 className="text-xl">{String(l.name)}</h2>
                 <p>
-                  {String(l.company)}, {formatDate(String(l.created_at))}. Budget: {String(l.budget)}
+                  {l.company ? `${String(l.company)}, ` : ""}{formatDate(String(l.created_at))}. Budget: {String(l.budget)}
                 </p>
                 <a href={`mailto:${String(l.email)}`} className="font-medium text-brand hover:underline">
                   {String(l.email)}

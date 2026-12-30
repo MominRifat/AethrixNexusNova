@@ -2,6 +2,8 @@ import { Announcement } from "@/components/layout/Announcement";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import type { MenuItem } from "@/components/layout/NavMenu";
+import { PageProgress } from "@/components/layout/PageProgress";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { whatsappLink } from "@/lib/site-config";
@@ -36,9 +38,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
   return (
     <SmoothScrollProvider>
+      <PageProgress />
       <Announcement message={settings.announcement} label={settings.announcementLabel} href={settings.announcementLink} />
       <Header menu={menu} productCategories={productCategories} />
-      <main id="main-content" className="relative z-[1] overflow-clip rounded-b-[40px] bg-paper">{children}</main>
+      <main id="main-content" className="relative z-[1] overflow-clip rounded-b-[40px] bg-paper">
+        <PageTransition>{children}</PageTransition>
+      </main>
       <Footer />
       <ScrollToTop whatsapp={whatsappLink(settings.whatsapp)} />
     </SmoothScrollProvider>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { FormState } from "@/app/admin/actions";
 import { Button } from "@/components/ui/Button";
 import type { Field } from "@/lib/admin/resources";
+import { shrinkImage } from "@/lib/shrink-image";
 
 type Action = (state: FormState, data: FormData) => Promise<FormState>;
 
@@ -42,10 +43,40 @@ export function TextInput({ label, hint, ...props }: { label: string; hint?: str
   );
 }
 
+const kilobytes = (file: File) => `${Math.max(1, Math.round(file.size / 1024)).toLocaleString("en-US")} KB`;
+
 function ImageInput({ field, value }: { field: Field; value: string }) {
   const [preview, setPreview] = useState("");
   const [error, setError] = useState("");
+  const [size, setSize] = useState("");
   const shown = preview || value;
+
+  const choose = async (input: HTMLInputElement) => {
+    const original = input.files?.[0];
+    if (preview) URL.revokeObjectURL(preview);
+    setPreview("");
+    setError("");
+    setSize("");
+    if (!original) return;
+    // The form cannot be sent until the smaller picture is in place.
+    input.setCustomValidity("The picture is still being made smaller. Try again in a moment.");
+    const file = await shrinkImage(original);
+    input.setCustomValidity("");
+    if (input.files?.[0] !== original) return;
+    if (file.size > 4 * 1024 * 1024) {
+      input.value = "";
+      setError("That picture is too big. Choose a smaller one.");
+      return;
+    }
+    if (file !== original) {
+      const list = new DataTransfer();
+      list.items.add(file);
+      input.files = list.files;
+      setSize(`Made smaller: ${kilobytes(original)} to ${kilobytes(file)}.`);
+    }
+    setPreview(URL.createObjectURL(file));
+  };
+
   return (
     <div>
       <label className="block font-medium text-ink">
@@ -54,18 +85,12 @@ function ImageInput({ field, value }: { field: Field; value: string }) {
           type="file"
           name={field.name}
           accept="image/jpeg,image/png,image/webp"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (preview) URL.revokeObjectURL(preview);
-            const isTooBig = Boolean(file && file.size > 4 * 1024 * 1024);
-            if (isTooBig) e.target.value = "";
-            setError(isTooBig ? "That file is over 4 MB. Choose a smaller one." : "");
-            setPreview(file && !isTooBig ? URL.createObjectURL(file) : "");
-          }}
+          onChange={(e) => choose(e.currentTarget)}
           className="mt-1.5 block w-full rounded-[10px] border border-line p-2 font-normal file:mr-3 file:min-h-9 file:rounded-lg file:border-0 file:bg-brand-soft file:px-4 file:font-semibold file:text-brand-deep"
         />
       </label>
       <p className="mt-1 text-[0.92rem] text-ink-3">{field.hint}</p>
+      {size && <p role="status" className="mt-1 font-medium text-ok">{size}</p>}
       {error && <p role="alert" className="mt-1 font-medium text-danger">{error}</p>}
       {shown && <Image src={shown} alt="Current picture" width={220} height={160} unoptimized className="mt-3 h-36 w-auto rounded-xl border border-line object-cover" />}
       {value && !preview && (

@@ -35,7 +35,7 @@ async function saveImage(file: File): Promise<string> {
   const data = await sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 50_000_000 })
     .rotate()
     .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 82 })
+    .webp({ quality: 80, effort: 6, smartSubsample: true })
     .toBuffer();
   const id = randomUUID();
   await run("INSERT INTO media (id, data) VALUES (?, ?)", [id, new Uint8Array(data)]);

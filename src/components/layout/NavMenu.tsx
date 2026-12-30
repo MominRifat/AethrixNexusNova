@@ -102,6 +102,7 @@ export function NavMenu({ menu, productCategories }: { menu: MenuItem[]; product
             >
               <Link
                 href={item.href}
+                prefetch
                 aria-current={current === i ? "page" : undefined}
                 onClick={() => setOpen(-1)}
                 className={cn(

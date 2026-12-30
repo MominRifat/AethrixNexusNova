@@ -149,6 +149,8 @@ export function useGlobe() {
     };
     const resized = () => {
       const wasCompact = size.isCompact;
+      // The box has no size for a moment while the page is leaving.
+      if (!box.clientWidth || !box.clientHeight) return;
       size = stageOf(box.clientWidth, box.clientHeight);
       const ratio = Math.min(window.devicePixelRatio, 2);
       el.width = Math.round(size.width * ratio);

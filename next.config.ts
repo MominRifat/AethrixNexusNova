@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   devIndicators: false,
+  // AVIF is smaller than WebP; browsers without it still get WebP. Made once, then kept for 31 days.
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2_678_400 },
   // Pictures are uploaded through the admin form.
   experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   async headers() {

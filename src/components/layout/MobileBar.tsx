@@ -15,6 +15,7 @@ const LINKS = [
 const item = "relative flex h-[60px] flex-1 flex-col items-center gap-1 pt-1.5 text-xs font-semibold transition-colors duration-200";
 const iconBox = "relative grid h-[30px] w-[52px] place-items-center";
 
+// `prefetch` loads these few pages in full ahead of time, about 13 KB each, so they open at once.
 /** Floating bar at the bottom of phones and tablets. A blue pill slides to the page you are on. */
 export function MobileBar({ cartCount, isMenuOpen, onMenu, onLeave }: { cartCount: number; isMenuOpen: boolean; onMenu: () => void; onLeave: () => void }) {
   const pathname = usePathname();
@@ -31,7 +32,7 @@ export function MobileBar({ cartCount, isMenuOpen, onMenu, onLeave }: { cartCoun
         </div>
       </div>
       {LINKS.map(({ href, label, Icon }, i) => (
-        <Link key={href} href={href} onClick={onLeave} aria-current={active === i ? "page" : undefined} className={cn(item, active === i ? "text-brand" : "text-ink-2")}>
+        <Link key={href} href={href} prefetch onClick={onLeave} aria-current={active === i ? "page" : undefined} className={cn(item, active === i ? "text-brand" : "text-ink-2")}>
           <span className={cn(iconBox, active === i && "text-white")}>
             <Icon size={20} aria-hidden="true" />
             {href === "/cart" && cartCount > 0 && (

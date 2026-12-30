@@ -31,7 +31,7 @@ export interface Resource {
 }
 
 const slug: Field = { name: "slug", label: "Web address", type: "slug", hint: "Leave empty to make one from the name." };
-const image: Field = { name: "image", label: "Picture", type: "image", hint: "JPG, PNG or WebP, up to 4 MB." };
+const image: Field = { name: "image", label: "Picture", type: "image", hint: "JPG, PNG or WebP. Large pictures are made smaller for you." };
 const published: Field = { name: "published", label: "Show on the website", type: "checkbox", initial: "1" };
 const sort: Field = { name: "sort", label: "Position", type: "number", hint: "Smaller numbers come first.", initial: "0" };
 const body: Field = {
@@ -122,7 +122,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "link", label: "Button link", type: "url", required: true, hint: "For example: /products?category=academic" },
       { name: "theme", label: "Background", type: "select", options: SLIDE_THEMES },
       { name: "art", label: "Animation", type: "select", options: SLIDE_ART },
-      { ...image, label: "Your own picture on a laptop", hint: "Replaces the animation. A wide screenshot works best, up to 4 MB." },
+      { ...image, label: "Your own picture on a laptop", hint: "Replaces the animation. A wide screenshot works best. Large pictures are made smaller for you." },
       published,
       sort,
     ],
@@ -231,7 +231,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "layout", label: "Design", type: "select", options: BANNER_LAYOUTS, hint: "The number is its place on the home page." },
       { name: "button", label: "Button text", type: "text", hint: "Tiles have no button." },
       { name: "link", label: "Link", type: "text", required: true, hint: "Link to a product, like /products/fashion-store, and its price is shown too." },
-      { ...image, hint: "Used by design 3 only. JPG, PNG or WebP, up to 4 MB." },
+      { ...image, hint: "Used by design 3 only. JPG, PNG or WebP. Large pictures are made smaller for you." },
       published,
       sort,
     ],
@@ -245,7 +245,7 @@ export const RESOURCES: Record<string, Resource> = {
     order: "sort, id",
     fields: [
       { name: "name", label: "Name", type: "text", required: true },
-      { ...image, label: "Logo", hint: "PNG or WebP with a clear background, up to 4 MB. It appears on the site once it has a picture." },
+      { ...image, label: "Logo", hint: "PNG or WebP with a clear background. Large pictures are made smaller for you. It appears on the site once it has a picture." },
       published,
       sort,
     ],

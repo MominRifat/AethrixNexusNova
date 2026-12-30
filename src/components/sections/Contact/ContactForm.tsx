@@ -6,22 +6,21 @@ import { Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { subscribeContactPrefill } from "@/lib/contact-prefill";
 import { BUDGET_BANDS } from "@/lib/estimator-config";
-import { ChipChoice } from "./ChipChoice";
+import { NeedTiles } from "./NeedTiles";
 
-const NEEDS = ["Online store", "Management system", "Website", "Mobile app", "AI assistant", "Academic project", "Something else"].map((n) => ({ value: n, label: n }));
 const BUDGETS = [{ value: "", label: "Not sure yet" }, ...BUDGET_BANDS.map((b) => ({ value: b.id, label: b.range }))];
 
 /** The server takes 2000 characters; the rest is kept for the chosen needs. */
 const MAX_SCOPE = 1800;
 
-const EMPTY = { name: "", email: "", company: "", scope: "", budget: "", honeypot: "" };
+const EMPTY = { name: "", email: "", phone: "", scope: "", budget: "", honeypot: "" };
 type Values = typeof EMPTY;
 type Errors = Partial<Record<keyof Values, string>>;
 
 function validate(v: Values): Errors {
   const errors: Errors = {};
   if (v.name.trim().length < 2) errors.name = "Enter your name.";
-  if (v.company.trim().length < 2) errors.company = "Enter your business name. If you don't have one yet, write “Personal”.";
+  if (v.phone.trim() && !/^\+?[\d\s-]{10,18}$/.test(v.phone.trim())) errors.phone = "Enter a number like 01XXXXXXXXX, or leave it empty.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) errors.email = "Enter an email address like name@example.com.";
   if (v.scope.trim().length < 10) errors.scope = "Tell us a little more, at least 10 characters.";
   return errors;
@@ -57,7 +56,7 @@ export function ContactForm() {
     value: values[key],
     "aria-invalid": Boolean(errors[key]),
     "aria-describedby": errors[key] ? `${key}-error` : undefined,
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       setValues((v) => ({ ...v, [key]: e.target.value }));
       setErrors((prev) => ({ ...prev, [key]: undefined }));
     },
@@ -68,7 +67,7 @@ export function ContactForm() {
     if (status === "sending") return;
     const found = validate(values);
     setErrors(found);
-    const firstInvalid = (["scope", "name", "company", "email"] as const).find((key) => found[key]);
+    const firstInvalid = (["name", "phone", "email", "scope"] as const).find((key) => found[key]);
     if (firstInvalid) {
       document.getElementById(`contact-${firstInvalid}`)?.focus();
       return;
@@ -81,12 +80,11 @@ export function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...values,
           name: values.name.trim(),
           email: values.email.trim(),
-          company: values.company.trim(),
-          scope: (needs.length ? `Needs: ${needs.join(", ")}\n\n` : "") + values.scope.trim(),
-          budget: BUDGET_BANDS.find((b) => b.id === values.budget)?.range,
+          scope: [needs.length && `Needs: ${needs.join(", ")}`, values.phone.trim() && `Phone: ${values.phone.trim()}`, values.scope.trim()].filter(Boolean).join("\n"),
+          budget: BUDGETS.find((b) => b.value === values.budget && b.value)?.label,
+          honeypot: values.honeypot,
         }),
       });
       if (!res.ok) {
@@ -102,9 +100,9 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="animate-rise overflow-hidden rounded-[28px] border border-line bg-paper text-ink">
+      <div role="status" className="animate-rise self-center overflow-hidden rounded-[26px] bg-paper text-ink">
         <div className="relative h-[220px] sm:h-[300px]">
-          <Image src="/showcase/contact.webp" alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover object-[88%_50%]" />
+          <Image src="/showcase/contact-tall.webp" alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover object-[50%_70%]" />
         </div>
         <div className="p-7 sm:p-10">
         <h3 className="text-[2rem]">Message sent</h3>
@@ -129,51 +127,53 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-[28px] border border-line bg-paper p-5 text-ink shadow-[0_30px_70px_-50px_rgb(11_29_75/0.6)] sm:p-9">
+    <form onSubmit={submit} noValidate className="flex flex-col justify-center px-3 pb-5 pt-6 text-ink sm:px-7 sm:py-8 lg:px-10">
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-honeypot">Leave this empty</label>
         <input {...bind("honeypot")} type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="space-y-7">
-        <ChipChoice
-          legend="What do you need?"
-          name="needs"
-          type="checkbox"
-          options={NEEDS}
-          selected={needs}
-          onToggle={(n) => setNeeds((all) => (all.includes(n) ? all.filter((x) => x !== n) : [...all, n]))}
-        />
+      <NeedTiles selected={needs} onToggle={(n) => setNeeds((all) => (all.includes(n) ? all.filter((x) => x !== n) : [...all, n]))} />
+      <div className="mt-6 grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-scope" className="mb-1.5 block font-semibold">
-            A few lines about it
+          <label htmlFor="contact-name" className="mb-1.5 block font-semibold">
+            Your name
           </label>
-          <textarea {...bind("scope")} rows={5} maxLength={MAX_SCOPE} className="field resize-y" />
-          <FieldError id="scope-error" message={errors.scope} />
+          <input {...bind("name")} type="text" autoComplete="name" maxLength={100} className="field" />
+          <FieldError id="name-error" message={errors.name} />
         </div>
-        <ChipChoice legend="Budget" name="budget" type="radio" options={BUDGETS} selected={[values.budget]} onToggle={(budget) => setValues((v) => ({ ...v, budget }))} />
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="contact-name" className="mb-1.5 block font-semibold">
-              Your name
-            </label>
-            <input {...bind("name")} type="text" autoComplete="name" className="field" />
-            <FieldError id="name-error" message={errors.name} />
-          </div>
-          <div>
-            <label htmlFor="contact-company" className="mb-1.5 block font-semibold">
-              Business name
-            </label>
-            <input {...bind("company")} type="text" autoComplete="organization" className="field" />
-            <FieldError id="company-error" message={errors.company} />
-          </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="contact-email" className="mb-1.5 block font-semibold">
-              Email
-            </label>
-            <input {...bind("email")} type="email" autoComplete="email" className="field" />
-            <FieldError id="email-error" message={errors.email} />
-          </div>
+        <div>
+          <label htmlFor="contact-phone" className="mb-1.5 block font-semibold">
+            Phone or WhatsApp <span className="font-normal text-ink-3">(optional)</span>
+          </label>
+          <input {...bind("phone")} type="tel" autoComplete="tel" maxLength={18} className="field" />
+          <FieldError id="phone-error" message={errors.phone} />
+        </div>
+        <div>
+          <label htmlFor="contact-email" className="mb-1.5 block font-semibold">
+            Email
+          </label>
+          <input {...bind("email")} type="email" autoComplete="email" maxLength={120} className="field" />
+          <FieldError id="email-error" message={errors.email} />
+        </div>
+        <div>
+          <label htmlFor="contact-budget" className="mb-1.5 block font-semibold">
+            Budget
+          </label>
+          <select {...bind("budget")} className="field">
+            {BUDGETS.map((b) => (
+              <option key={b.value} value={b.value}>
+                {b.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="contact-scope" className="mb-1.5 block font-semibold">
+            Message
+          </label>
+          <textarea {...bind("scope")} rows={4} maxLength={MAX_SCOPE} className="field resize-y" />
+          <FieldError id="scope-error" message={errors.scope} />
         </div>
       </div>
 
@@ -182,7 +182,7 @@ export function ContactForm() {
           {serverError}
         </p>
       )}
-      <Button type="submit" disabled={status === "sending"} className="group mt-7 min-h-[54px] w-full text-base">
+      <Button type="submit" disabled={status === "sending"} className="group mt-6 min-h-[54px] w-full rounded-2xl text-base">
         {status === "sending" ? "Sending…" : "Send message"}
         <Send size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1" />
       </Button>

@@ -108,7 +108,7 @@ export async function placeOrder(_: OrderState, data: FormData): Promise<OrderSt
   const send = () =>
     isKept(
       offer ? `${name} asks for ${taka(offer)} (${number})` : `New order ${number} from ${name}`,
-      [name, phone, email, company, "", ...list, "", `Listed from ${taka(total)}`, offer && `Customer's price: ${taka(offer)}. Not ordered yet, call them first.`, "", note].filter((l) => l !== null).join("\n"),
+      [name, phone, email, company, "", ...list, "", `Listed from ${taka(total)}`, offer && `Customer's price: ${taka(offer)}. Call them to agree it before you start.`, "", note].filter((l) => l !== null).join("\n"),
       email
     );
   if (!isTemporaryDatabase) after(send);

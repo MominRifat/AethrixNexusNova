@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/sections/Contact/Contact";
-import { ContactHero } from "@/components/sections/Contact/ContactHero";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -9,10 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return (
-    <>
-      <ContactHero />
-      <Contact />
-    </>
-  );
+  return <Contact level="h1" />;
 }

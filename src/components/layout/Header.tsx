@@ -40,7 +40,7 @@ export function Header({ menu, productCategories }: { menu: MenuItem[]; productC
         <NavMenu menu={menu} productCategories={productCategories} />
         <SearchBox hasShortcut className="ml-auto min-w-0 max-w-[276px] flex-1" />
         <div className="hidden gap-1 xl:flex">
-          <Link href="/cart" className={tool}>
+          <Link href="/cart" prefetch className={tool}>
             <span className="relative">
               <ShoppingBag size={24} strokeWidth={1.8} aria-hidden="true" />
               {cart.length > 0 && (
@@ -54,7 +54,7 @@ export function Header({ menu, productCategories }: { menu: MenuItem[]; productC
               <span className="block text-[13px] font-medium leading-[17px] text-ink-3">{cart.length ? `${cart.length} ${cart.length === 1 ? "item" : "items"}` : "Empty"}</span>
             </span>
           </Link>
-          <Link href="/contact" className={tool}>
+          <Link href="/contact" prefetch className={tool}>
             <Phone size={22} strokeWidth={1.8} aria-hidden="true" /> Contact
           </Link>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { CircleCheck, ShoppingBag, Trash2 } from "lucide-react";
 import { placeOrder, type OrderState } from "@/app/(site)/actions";
@@ -9,6 +9,7 @@ import { ProductCover } from "@/components/store/ProductCover";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { clearCart, removeFromCart, useCart } from "@/lib/cart";
 import { taka, type Product } from "@/lib/store-types";
+import { OfferField } from "./OfferField";
 
 const FIELDS = [
   { name: "name", label: "Your name", type: "text", autoComplete: "name", required: true },
@@ -20,6 +21,7 @@ const FIELDS = [
 export function CartView({ products }: { products: Product[] }) {
   const cart = useCart();
   const [state, submit, isPending] = useActionState<OrderState, FormData>(placeOrder, {});
+  const [offer, setOffer] = useState("");
   const lines = cart.flatMap((item) => {
     const product = products.find((p) => p.slug === item.slug);
     if (!product) return [];
@@ -129,13 +131,14 @@ export function CartView({ products }: { products: Product[] }) {
             {total > 0 && hasQuote && <span className="block text-right text-sm font-normal text-ink-3">plus quoted items</span>}
           </span>
         </div>
+        <OfferField value={offer} onChange={setOffer} hasPrice={total > 0} />
         {state.error && (
           <p role="alert" className="mt-4 rounded-[10px] bg-[#fdecea] px-4 py-3 font-medium text-danger">
             {state.error}
           </p>
         )}
         <Button type="submit" variant="cart" disabled={isPending} className="mt-5 min-h-[52px] w-full">
-          {isPending ? "Sending…" : "Send order"}
+          {isPending ? "Sending…" : Number(offer) > 0 ? "Send order with my price" : "Send order"}
         </Button>
       </form>
     </div>
