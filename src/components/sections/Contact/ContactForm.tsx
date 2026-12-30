@@ -127,7 +127,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col justify-center px-3 pb-5 pt-6 text-ink sm:px-7 sm:py-8 lg:px-10">
+    <form onSubmit={submit} noValidate className="flex flex-col justify-center rounded-[22px] bg-paper px-4 pb-5 pt-6 text-ink sm:px-7 sm:py-8 lg:px-10">
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-honeypot">Leave this empty</label>
         <input {...bind("honeypot")} type="text" tabIndex={-1} autoComplete="off" />

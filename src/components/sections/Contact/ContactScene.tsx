@@ -1,10 +1,11 @@
 import Image from "next/image";
 
-/** The blue half of the contact panel: the greeting above a 3D scene. */
+/** The greeting on the blue panel. On wide screens the 3D scene fills the whole panel behind the form too. */
 export function ContactScene({ level: Heading }: { level: "h1" | "h2" }) {
   return (
-    <div className="on-ink relative isolate flex flex-col overflow-hidden rounded-[26px] bg-[#2a6bd9] text-white sm:max-xl:flex-row sm:max-xl:items-center sm:max-xl:justify-between xl:min-h-full">
-      <div className="px-6 pt-7 sm:px-9 sm:pt-9 sm:max-xl:py-9">
+    <div className="on-ink flex flex-col sm:max-xl:flex-row sm:max-xl:items-center sm:max-xl:justify-between">
+      <Image src="/showcase/contact-wide.webp" alt="" fill sizes="(min-width: 1280px) 1440px, 1px" className="-z-10 hidden animate-fade object-cover object-[0%_100%] xl:block" />
+      <div className="px-6 pt-7 sm:px-9 sm:pt-9 sm:max-xl:py-9 xl:px-12 xl:pt-12">
         <Heading className="animate-rise text-white">
           <span className="sr-only">Contact us: </span>
           <span lang="bn" className="display block leading-[1.25] text-white">
@@ -15,8 +16,8 @@ export function ContactScene({ level: Heading }: { level: "h1" | "h2" }) {
           Write in Bangla or English. A few lines are enough, and we reply within 24 hours.
         </p>
       </div>
-      <div className="relative aspect-[1280/1080] w-full [mask-image:linear-gradient(transparent,black_7%)] max-sm:aspect-[1280/980] sm:max-xl:w-[min(52%,440px)] sm:max-xl:shrink-0 sm:max-xl:[mask-image:linear-gradient(90deg,transparent,black_14%)] xl:mt-auto">
-        <Image src="/showcase/contact-tall.webp" alt="" fill priority sizes="(min-width: 1280px) 46vw, (min-width: 640px) 440px, 100vw" className="animate-fade object-cover object-bottom" />
+      <div className="relative aspect-[1280/980] w-full [mask-image:linear-gradient(transparent,black_7%)] sm:aspect-[1280/1080] sm:w-[min(52%,440px)] sm:shrink-0 sm:[mask-image:linear-gradient(90deg,transparent,black_14%)] xl:hidden">
+        <Image src="/showcase/contact-tall.webp" alt="" fill sizes="(min-width: 640px) 440px, 100vw" className="animate-fade object-cover object-bottom" />
       </div>
     </div>
   );
