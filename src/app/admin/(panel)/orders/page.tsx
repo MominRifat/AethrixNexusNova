@@ -1,8 +1,8 @@
-import { StatusForm } from "@/components/admin/forms";
+import { AmountForm, StatusForm } from "@/components/admin/forms";
 import { requireAdmin } from "@/lib/auth";
 import { all } from "@/lib/db";
 import { ORDER_STATUSES, formatDate, taka } from "@/lib/store-types";
-import { setOrderStatus } from "../../actions";
+import { setFinalPrice, setOrderStatus } from "../../actions";
 
 interface Line {
   name: string;
@@ -16,7 +16,7 @@ export default async function OrdersPage() {
   return (
     <>
       <h1 className="text-3xl">Orders</h1>
-      {orders.length === 0 && <p className="mt-4">No orders yet. They appear here when someone sends their cart.</p>}
+      {orders.length === 0 && <p className="mt-4">No orders yet. Orders and price requests both appear here.</p>}
       <ul className="mt-6 space-y-4">
         {orders.map((o) => {
           const lines = JSON.parse(String(o.items)) as Line[];
@@ -24,7 +24,10 @@ export default async function OrdersPage() {
             <li key={String(o.id)} className="rounded-xl border border-line bg-paper p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h2 className="text-xl">{String(o.name)}</h2>
+                  <h2 className="flex flex-wrap items-center gap-2 text-xl">
+                    {String(o.name)}
+                    {o.offer !== null && <span className="rounded-full bg-[#ffeede] px-3 py-0.5 text-sm font-semibold text-cart-deep">Wants to talk about the price</span>}
+                  </h2>
                   <p>
                     {String(o.number)}, {formatDate(String(o.created_at))}
                     {o.company ? `, ${String(o.company)}` : ""}
@@ -33,9 +36,11 @@ export default async function OrdersPage() {
                     <a href={`tel:${String(o.phone).replace(/[^\d+]/g, "")}`} className="font-medium text-brand hover:underline">
                       {String(o.phone)}
                     </a>
-                    <a href={`mailto:${String(o.email)}`} className="font-medium text-brand hover:underline">
-                      {String(o.email)}
-                    </a>
+                    {o.email ? (
+                      <a href={`mailto:${String(o.email)}`} className="font-medium text-brand hover:underline">
+                        {String(o.email)}
+                      </a>
+                    ) : null}
                   </p>
                 </div>
                 <StatusForm action={setOrderStatus.bind(null, Number(o.id))} statuses={ORDER_STATUSES} value={String(o.status)} label={`Status of ${String(o.number)}`} />
@@ -51,7 +56,13 @@ export default async function OrdersPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-right font-semibold text-ink">{Number(o.total) ? `From ${taka(Number(o.total))}` : "To quote"}</p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <AmountForm action={setFinalPrice.bind(null, Number(o.id))} name="final_price" label="Final price" value={o.final_price === null ? "" : String(o.final_price)} />
+                <p className="ml-auto text-right font-semibold text-ink">
+                  {Number(o.total) ? `Listed from ${taka(Number(o.total))}` : "To quote"}
+                  {o.offer !== null && <span className="block text-cart-deep">Customer&apos;s price {taka(Number(o.offer))}</span>}
+                </p>
+              </div>
               {o.note ? <p className="mt-2 whitespace-pre-line rounded-[10px] bg-mist px-4 py-3">{String(o.note)}</p> : null}
             </li>
           );

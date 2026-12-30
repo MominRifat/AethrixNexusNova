@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ExternalLink, ShoppingBag } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Check, ExternalLink, ShoppingBag } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { addToCart, useCart } from "@/lib/cart";
 import type { Product } from "@/lib/store-types";
 import { taka } from "@/lib/store-types";
 import { Price } from "./Price";
+import { PriceTalk } from "./PriceTalk";
 
 export function BuyBox({ product }: { product: Product }) {
   const [choices, setChoices] = useState(() => product.options.map((o) => o.choices[0].label));
+  const router = useRouter();
   const isInCart = useCart().some((i) => i.slug === product.slug);
   const extra = product.options.reduce((sum, o, i) => sum + (o.choices.find((c) => c.label === choices[i])?.add ?? 0), 0);
 
@@ -43,11 +46,21 @@ export function BuyBox({ product }: { product: Product }) {
 
       <Price price={product.price === null ? null : product.price + extra} oldPrice={product.oldPrice} className="text-[2rem] tracking-tight" />
       <p className="mt-1">
-        {product.price === null ? "We look at your setup first, then quote." : "The final price depends on scope. You get it in writing before work starts."}
+        {product.price === null ? "We look at your setup first, then quote." : "No payment here. After you order we call you and agree the final price."}
       </p>
 
       <div className="mt-5 flex flex-wrap gap-3">
-        <Button variant="cart" className="min-h-[52px] flex-[2] basis-48" onClick={() => addToCart({ slug: product.slug, choices })}>
+        <Button
+          variant="cart"
+          className="min-h-[52px] flex-1 basis-40"
+          onClick={() => {
+            addToCart({ slug: product.slug, choices });
+            router.push("/cart");
+          }}
+        >
+          Order now <ArrowRight size={18} aria-hidden="true" />
+        </Button>
+        <Button variant="line" className="min-h-[52px] flex-1 basis-40" onClick={() => addToCart({ slug: product.slug, choices })}>
           <ShoppingBag size={19} aria-hidden="true" /> {isInCart ? "Update cart" : "Add to cart"}
         </Button>
         {product.demoUrl && (
@@ -56,6 +69,7 @@ export function BuyBox({ product }: { product: Product }) {
           </ButtonLink>
         )}
       </div>
+      <PriceTalk item={{ slug: product.slug, choices }} hasPrice={product.price !== null} />
       <div aria-live="polite">
         {isInCart && (
           <div className="mt-3 flex animate-rise items-center justify-between gap-3 rounded-[10px] bg-[#e5f6ee] px-4 py-3 font-medium text-ok">

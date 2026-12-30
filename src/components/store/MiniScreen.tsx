@@ -33,7 +33,7 @@ function SystemMini({ id }: { id: string }) {
   const max = Math.max(...system.chart);
   return (
     <div className="flex h-full bg-white text-[1.9cqw] leading-tight text-ink">
-      <div className="w-[21%] shrink-0 p-[2cqw] text-white" style={{ background: accent }}>
+      <div className="plane w-[21%] shrink-0 p-[2cqw] text-white [--z:190px]" style={{ background: accent }}>
         <p className="font-semibold">{system.name}</p>
         <ul className="mt-[2.5cqw] space-y-[0.6cqw]">
           {system.modules.map((m, i) => (
@@ -42,7 +42,7 @@ function SystemMini({ id }: { id: string }) {
         </ul>
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-[1.8cqw] bg-mist p-[2cqw]">
-        <div className="grid grid-cols-3 gap-[1.4cqw]">
+        <div className="plane grid grid-cols-3 gap-[1.4cqw] [--z:300px]">
           {system.stats.map((s) => (
             <div key={s.label} className="rounded-[1cqw] bg-white p-[1.5cqw]">
               <p className="text-[1.6cqw] text-ink-3">{s.label}</p>
@@ -50,7 +50,7 @@ function SystemMini({ id }: { id: string }) {
             </div>
           ))}
         </div>
-        <div className="flex min-h-[18cqw] flex-1 flex-col rounded-[1cqw] bg-white p-[1.6cqw]">
+        <div className="plane flex min-h-[18cqw] flex-1 [--z:380px] flex-col rounded-[1cqw] bg-white p-[1.6cqw]">
           <p className="font-semibold">{system.chartLabel}</p>
           <div className="mt-[1.4cqw] flex min-h-[12cqw] flex-1 items-end gap-[1.4cqw]">
             {system.chart.map((v, i) => (
@@ -58,7 +58,7 @@ function SystemMini({ id }: { id: string }) {
             ))}
           </div>
         </div>
-        <div className="rounded-[1cqw] bg-white px-[1.6cqw]">
+        <div className="plane rounded-[1cqw] bg-white px-[1.6cqw] [--z:190px]">
           {system.rows.map((r) => (
             <div key={r.name} className="flex items-center justify-between border-b border-line py-[1.2cqw] last:border-0">
               <span>
@@ -79,19 +79,19 @@ function StoreMini({ id }: { id: string }) {
   const { Icon } = store;
   return (
     <div className="flex h-full flex-col bg-white text-[1.9cqw] leading-tight text-ink">
-      <div className="flex items-center justify-between px-[2.5cqw] py-[1.8cqw]">
+      <div className="plane flex items-center justify-between bg-white px-[2.5cqw] py-[1.8cqw] [--z:190px]">
         <Icon className="h-[3.4cqw] w-[3.4cqw]" style={{ color: accent }} />
         <span className="flex gap-[2.6cqw]">{store.menu.map((m) => <span key={m}>{m}</span>)}</span>
         <Search className="h-[2.4cqw] w-[2.4cqw]" />
       </div>
-      <div className="flex items-center justify-between px-[4cqw] py-[3.4cqw] text-white" style={{ background: accent }}>
+      <div className="plane flex items-center justify-between px-[4cqw] py-[3.4cqw] text-white [--z:300px]" style={{ background: accent }}>
         <div>
           <p className="text-[4.6cqw] font-semibold tracking-tight">{store.title}</p>
           <p className="mt-[0.8cqw] text-[2.1cqw] opacity-85">{store.line}</p>
         </div>
         <Icon className="h-[13cqw] w-[13cqw] opacity-90" strokeWidth={1.2} />
       </div>
-      <div className="grid flex-1 grid-cols-4 gap-[1.6cqw] p-[2.5cqw]">
+      <div className="plane grid flex-1 grid-cols-4 [--z:380px] gap-[1.6cqw] p-[2.5cqw]">
         {store.items.map((item, i) => (
           <div key={item}>
             <div className="grid h-[13cqw] place-items-center rounded-[1cqw]" style={{ background: `color-mix(in srgb, ${accent} ${8 + i * 4}%, white)` }}>
@@ -110,6 +110,16 @@ export function MiniScreen({ preview, className }: { preview: string; className?
   return (
     <div aria-hidden="true" className={cn("overflow-hidden [container-type:inline-size]", className)}>
       {kind === "store" ? <StoreMini id={id} /> : <SystemMini id={id} />}
+    </div>
+  );
+}
+
+/** The same screen without a frame, so its parts can move apart in 3D. */
+export function ScreenPlanes({ preview, className }: { preview: string; className?: string }) {
+  const [kind, id] = preview.split(":");
+  return (
+    <div className="[container-type:inline-size]">
+      <div className={cn("planes shadow-[0_30px_60px_-24px_rgb(11_29_75/0.5)]", className)}>{kind === "store" ? <StoreMini id={id} /> : <SystemMini id={id} />}</div>
     </div>
   );
 }

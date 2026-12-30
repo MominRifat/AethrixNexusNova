@@ -18,12 +18,12 @@ const MENU = [
 export function StudioBanner({ banner, product, products }: BannerProps & { products: Product[] }) {
   const edited = products[0];
   return (
-    <section aria-label={banner.title} className={cn(bannerBox, "on-ink flex h-[560px] flex-col bg-[radial-gradient(circle_at_50%_0%,#2b3147,#14161f_65%)] text-white lg:h-[757px]")}>
+    <section data-play="" aria-label={banner.title} className={cn(bannerBox, "on-ink flex h-[560px] flex-col bg-[radial-gradient(circle_at_50%_0%,#2b3147,#14161f_65%)] text-white lg:h-[757px]")}>
       <div className="flex flex-wrap items-center justify-between gap-5 px-5 py-7 lg:h-[124px] lg:px-[46px] lg:py-0">
         <BannerTitle banner={banner} />
         <BannerActions banner={banner} product={product} isDark />
       </div>
-      <div aria-hidden="true" className="reveal relative mx-5 grid min-h-0 flex-1 overflow-hidden rounded-t-[14px] bg-mist text-ink lg:mx-[46px] lg:grid-cols-[220px_1fr_330px]">
+      <div aria-hidden="true" className="in in-rise relative mx-5 grid min-h-0 flex-1 overflow-hidden rounded-t-[14px] bg-mist text-ink lg:mx-[46px] lg:grid-cols-[220px_1fr_330px]">
         <ul className="hidden space-y-1 bg-ink p-4 text-[15px] font-medium text-[#d3def5] lg:block">
           {MENU.map(({ Icon, label }, i) => (
             <li key={label} className={cn("flex h-11 items-center gap-3 rounded-[10px] px-3.5", i === 0 && "bg-white text-ink")}>
@@ -52,13 +52,13 @@ export function StudioBanner({ banner, product, products }: BannerProps & { prod
             <p className="mt-1 truncate rounded-lg border border-line px-3 py-2.5 font-medium">{edited.name}</p>
             <p className="mt-4 text-sm text-ink-3">Price in taka</p>
             <p className="mt-1 rounded-lg border-2 border-brand px-3 py-2.5 font-medium">
-              {edited.price?.toLocaleString("en-US")}
+              <span className="studio-type loop inline-block">{edited.price?.toLocaleString("en-US")}</span>
               <span className="caret ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-brand" />
             </p>
-            <p className="mt-5 rounded-[10px] bg-brand py-3 text-center font-semibold text-white">Save</p>
+            <p className="studio-save loop mt-5 rounded-[10px] bg-brand py-3 text-center font-semibold text-white">Save</p>
           </div>
         )}
-        <MousePointer2 size={26} className="studio-cursor absolute hidden fill-ink text-white lg:block" />
+        <MousePointer2 size={26} className="studio-cursor loop absolute hidden fill-ink text-white lg:block" />
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ function Row({ logos, isReverse }: { logos: Logo[]; isReverse?: boolean }) {
   // Half of the row must be wider than any screen, so short lists repeat more often.
   const copies = 2 * Math.max(1, Math.ceil(16 / logos.length));
   return (
-    <div style={{ animationDirection: isReverse ? "reverse" : undefined }} className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:justify-center motion-reduce:[&>ul:not(:first-child)]:hidden motion-reduce:[&>ul]:flex-wrap motion-reduce:[&>ul]:justify-center">
+    <div style={{ animationDirection: isReverse ? "reverse" : undefined, animationDuration: `${(copies / 2) * logos.length * 5.5}s` }} className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:justify-center motion-reduce:[&>ul:not(:first-child)]:hidden motion-reduce:[&>ul]:flex-wrap motion-reduce:[&>ul]:justify-center">
       {Array.from({ length: copies }, (_, copy) => (
         <ul key={copy} aria-hidden={copy > 0 || isReverse || undefined} className="flex shrink-0">
           {logos.map((logo) => (

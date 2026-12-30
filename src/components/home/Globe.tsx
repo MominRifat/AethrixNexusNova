@@ -166,7 +166,7 @@ export function Globe() {
       </button>
       <div aria-hidden="true" className="relative mx-auto mt-5 h-[260px] max-w-[860px] overflow-hidden [mask-image:linear-gradient(#000_72%,transparent)] sm:h-[420px] lg:h-[540px]">
         <canvas ref={canvas} className="h-full w-full" />
-        <span ref={mark} className="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full border-2 border-[#ef7d2d] bg-white transition-opacity lg:h-[50px] lg:w-[50px]">
+        <span ref={mark} className="globe-mark absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full border-2 border-[#ef7d2d] bg-white transition-opacity lg:h-[50px] lg:w-[50px]">
           <LogoMark className="h-6 w-6 lg:h-7 lg:w-7" />
         </span>
       </div>

@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 import { Laptop, Phone, Tablet } from "./Devices";
 import { MiniScreen } from "./MiniScreen";
 
-const THEMES: Record<string, { panel: string; isLight: boolean }> = {
-  navy: { panel: "bg-[radial-gradient(48%_41%_at_50%_64%,rgb(120_164_250/0.5),rgb(58_104_214/0.22)_55%,transparent),linear-gradient(#071234,#071234)] text-white", isLight: false },
+const THEMES: Record<string, { panel: string; isLight: boolean; glow?: string }> = {
+  navy: { panel: "bg-[#071234] text-white", isLight: false, glow: "bg-[radial-gradient(48%_41%_at_50%_64%,rgb(120_164_250/0.5),rgb(58_104_214/0.22)_55%,transparent)]" },
   blue: { panel: "bg-[radial-gradient(circle_at_50%_30%,#2f6bea,#1745ab_70%)] text-white", isLight: false },
-  wine: { panel: "bg-[radial-gradient(48%_41%_at_50%_64%,rgb(255_150_160/0.4),rgb(190_40_70/0.25)_55%,transparent),linear-gradient(#3d0d1c,#3d0d1c)] text-white", isLight: false },
+  wine: { panel: "bg-[#3d0d1c] text-white", isLight: false, glow: "bg-[radial-gradient(48%_41%_at_50%_64%,rgb(255_150_160/0.4),rgb(190_40_70/0.25)_55%,transparent)]" },
   green: { panel: "bg-[radial-gradient(circle_at_50%_60%,#12806f,#063b3a_75%)] text-white", isLight: false },
   sky: { panel: "bg-[#c9dcff]", isLight: true },
   clouds: { panel: "isolate", isLight: true },
@@ -43,10 +43,12 @@ const LINEUPS: Record<string, { left: string[]; right: string[]; phone: string; 
 
 function SideScreens({ previews, side }: { previews: string[]; side: "left" | "right" }) {
   return (
-    <div aria-hidden="true" className={cn("hero-side", side === "left" ? "hero-side-left" : "hero-side-right")}>
-      {previews.map((p) => (
-        <div key={p} className="hero-tile"><MiniScreen preview={p} className="h-full w-[300px] md:w-full" /></div>
-      ))}
+    <div aria-hidden="true" className={cn("hero-side in in-side", side === "left" ? "hero-side-left" : "hero-side-right")}>
+      <div className="hero-reel">
+        {[...previews, ...previews].map((p, i) => (
+          <div key={i} className="hero-tile"><MiniScreen preview={p} className="h-full w-[300px] md:w-full" /></div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -56,8 +58,8 @@ function DeviceArt({ name, image }: { name: string; image?: string }) {
   return (
     <div className="absolute inset-0 [container-type:size]">
       <Laptop preview={image ? undefined : lineup.laptop ?? "system:school"} image={image} className="hero-laptop" />
-      <Phone preview={lineup.phone} className="hero-phone animate-rise [animation-delay:500ms]" />
-      <Tablet preview={lineup.tablet} className="hero-tablet animate-rise [animation-delay:650ms]" />
+      <Phone preview={lineup.phone} className="hero-phone in in-turn" />
+      <Tablet preview={lineup.tablet} className="hero-tablet in in-turn" />
     </div>
   );
 }
@@ -103,8 +105,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         role="group"
         aria-roledescription="slide"
         aria-label={`${index + 1} of ${slides.length}`}
-        className={cn("relative hero-slide flex animate-slide flex-col overflow-hidden rounded-3xl", theme.panel, !theme.isLight && "on-ink")}
+        className={cn("relative hero-slide flex animate-fade flex-col overflow-hidden rounded-3xl", theme.panel, !theme.isLight && "on-ink")}
       >
+        {theme.glow && <div aria-hidden="true" className={cn("in in-glow absolute inset-0", theme.glow)} />}
         {slide.theme === "clouds" && <SkyBackdrop />}
         <div className="relative z-10 hero-words mx-auto w-full max-w-[720px] px-4 text-center md:px-6">
           <h2 className="text-[26px] font-medium leading-[1.08] tracking-[-0.028em] md:text-[calc(1.88vw+18.8px)]">{slide.title}</h2>

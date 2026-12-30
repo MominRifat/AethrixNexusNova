@@ -135,6 +135,32 @@ export function StatusForm({ action, statuses, value, label }: { action: (data: 
   );
 }
 
+/** One amount in taka with its own save button. */
+export function AmountForm({ action, name, label, value }: { action: Action; name: string; label: string; value: string }) {
+  const [state, submit, isPending] = useActionState(action, {});
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => submit(data));
+      }}
+      className="flex flex-wrap items-center gap-2"
+    >
+      <label className="flex items-center gap-2 whitespace-nowrap font-medium text-ink">
+        {label}
+        <input name={name} type="number" inputMode="numeric" min={0} max={100000000} step={1} defaultValue={value} className="field w-36 font-normal" />
+      </label>
+      <Button type="submit" variant="line" disabled={isPending} className="px-4">
+        {isPending ? "Saving…" : "Save price"}
+      </Button>
+      <span aria-live="polite" className={state.error ? "font-medium text-danger" : "font-medium text-ok"}>
+        {state.error ?? state.ok}
+      </span>
+    </form>
+  );
+}
+
 /** Asks a second time in the page itself before deleting for good. */
 export function DeleteButton({ action, name }: { action: () => Promise<void>; name: string }) {
   const [isAsking, setIsAsking] = useState(false);

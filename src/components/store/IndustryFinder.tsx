@@ -21,6 +21,15 @@ const WORDS: Record<string, string> = {
   "store:company": "Companies",
 };
 
+/** Screens side by side; choosing another one slides them along. */
+function Reel({ index, className, children }: { index: number; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={cn("flex h-full transition-transform duration-[560ms] ease-[cubic-bezier(0.45,0,0.2,1)]", className)} style={{ transform: `translateX(${-100 * index}%)` }}>
+      {children}
+    </div>
+  );
+}
+
 /** Lists the kinds of business that have a drawn screen, and shows the matching product. */
 export function IndustryFinder({ products }: { products: Product[] }) {
   const [index, setIndex] = useState(0);
@@ -30,7 +39,7 @@ export function IndustryFinder({ products }: { products: Product[] }) {
   const go = (step: number) => setIndex((index + step + items.length) % items.length);
 
   return (
-    <section aria-label="Find a system for your business" className="site-container">
+    <section data-play="" aria-label="Find a system for your business" className="site-container">
       <div
         className="on-ink relative overflow-hidden rounded-3xl text-white transition-colors duration-500 lg:h-[600px]"
         style={{ backgroundColor: `color-mix(in srgb, ${accentOf(product.preview)} 72%, #071234)` }}
@@ -39,7 +48,7 @@ export function IndustryFinder({ products }: { products: Product[] }) {
           <h2 className="text-xl font-medium lg:text-[26px]">Find yours by business</h2>
           <ul className="mt-4 lg:mt-[18px]">
             {items.map((p, i) => (
-              <li key={p.slug}>
+              <li key={p.slug} className="in in-word" style={{ "--late": `${i * 55}ms` } as React.CSSProperties}>
                 <button
                   type="button"
                   aria-pressed={i === index}
@@ -63,10 +72,12 @@ export function IndustryFinder({ products }: { products: Product[] }) {
           </div>
         </div>
 
-        <div key={`art-${product.slug}`} aria-hidden="true" className="relative ml-10 mt-7 h-[250px] animate-rise sm:h-[380px] lg:absolute lg:inset-y-0 lg:left-[29%] lg:right-[3.4%] lg:m-0 lg:h-auto">
-          <MiniScreen preview={product.preview} className="absolute right-0 top-0 aspect-[767/477] w-full rounded-l-[13px] lg:left-[9.8%] lg:right-0 lg:top-[57px] lg:w-auto lg:rounded-[13px]" />
-          <div className="absolute -left-5 top-[90px] aspect-[159/320] w-[110px] overflow-hidden rounded-[22px] border-[5px] border-[#10131c] bg-white lg:left-0 lg:top-[330px] lg:w-[159px] lg:rounded-[26px]">
-            <PhoneScreen preview={product.preview} />
+        <div aria-hidden="true" className="relative ml-10 mt-7 h-[250px] sm:h-[380px] lg:absolute lg:inset-y-0 lg:left-[29%] lg:right-[3.4%] lg:m-0 lg:h-auto">
+          <div className="in in-tilt absolute right-0 top-0 aspect-[767/477] w-full overflow-hidden rounded-l-[13px] [--late:120ms] lg:left-[9.8%] lg:right-0 lg:top-[57px] lg:w-auto lg:rounded-[13px]">
+            <Reel index={index}>{items.map((p) => <MiniScreen key={p.slug} preview={p.preview} className="h-full w-full shrink-0" />)}</Reel>
+          </div>
+          <div className="in in-tilt absolute -left-5 top-[90px] [--late:330ms] aspect-[159/320] w-[110px] overflow-hidden rounded-[22px] border-[5px] border-[#10131c] bg-white lg:left-0 lg:top-[330px] lg:w-[159px] lg:rounded-[26px]">
+            <Reel index={index} className="delay-[45ms]">{items.map((p) => <div key={p.slug} className="h-full w-full shrink-0"><PhoneScreen preview={p.preview} /></div>)}</Reel>
           </div>
         </div>
 

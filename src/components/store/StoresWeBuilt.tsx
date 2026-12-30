@@ -14,7 +14,7 @@ export function StoresWeBuilt({ projects }: { projects: Project[] }) {
   const project = projects[index];
   if (!project) return null;
   return (
-    <section aria-label="Stores we built" className="site-container">
+    <section data-play="" aria-label="Stores we built" className="site-container">
       <SectionHead title="Stores we built" href="/case-studies" />
       <div className="grid gap-7 lg:grid-cols-[837fr_372fr] lg:gap-14">
         <Link href={`/case-studies/${project.slug}`} tabIndex={-1} aria-hidden="true" className="group block h-[300px] overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#dbe6fd,#a9c4f8)] px-5 pt-5 lg:h-[560px] lg:px-11 lg:pt-11">
@@ -24,8 +24,8 @@ export function StoresWeBuilt({ projects }: { projects: Project[] }) {
                 <span key={c} className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: c }} />
               ))}
             </div>
-            <div className="relative flex-1">
-              <Image src={project.image} alt="" fill sizes="(min-width: 1024px) 750px, 100vw" className="object-cover object-left-top" />
+            <div className="relative min-h-0 flex-1 overflow-hidden [container-type:size]">
+              <Image src={project.image} alt="" width={1500} height={900} sizes="(min-width: 1024px) 750px, 100vw" className="store-tour loop h-auto min-h-full w-full object-cover object-left-top" />
             </div>
           </div>
         </Link>

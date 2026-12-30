@@ -130,6 +130,17 @@ export async function setOrderStatus(id: number, data: FormData) {
   revalidatePath("/admin", "layout");
 }
 
+/** The price agreed with the customer. An empty box takes it away again. */
+export async function setFinalPrice(id: number, _: FormState, data: FormData): Promise<FormState> {
+  await requireAdmin();
+  const raw = text(data, "final_price");
+  const price = raw ? Number(raw) : null;
+  if (price !== null && (!Number.isInteger(price) || price < 0 || price > 100_000_000)) return { error: "Write a whole number in taka." };
+  await run("UPDATE orders SET final_price = ? WHERE id = ?", [price, id]);
+  revalidatePath("/admin", "layout");
+  return { ok: "Final price saved." };
+}
+
 export async function setLeadStatus(id: number, data: FormData) {
   await requireAdmin();
   const status = text(data, "status");

@@ -13,7 +13,7 @@ import { taka, type Product } from "@/lib/store-types";
 const FIELDS = [
   { name: "name", label: "Your name", type: "text", autoComplete: "name", required: true },
   { name: "phone", label: "Phone or WhatsApp", type: "tel", autoComplete: "tel", required: true },
-  { name: "email", label: "Email", type: "email", autoComplete: "email", required: true },
+  { name: "email", label: "Email", type: "email", autoComplete: "email", required: false },
   { name: "company", label: "Business name", type: "text", autoComplete: "organization", required: false },
 ];
 
@@ -107,7 +107,7 @@ export function CartView({ products }: { products: Product[] }) {
         className="rounded-2xl bg-mist p-6 sm:p-8"
       >
         <h2 className="text-2xl">Send your order</h2>
-        <p className="mt-2">No payment now. We call you, agree the details, and give you a written price first.</p>
+        <p className="mt-2">You do not pay here. We call you, talk it through, and agree the final price together.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {FIELDS.map((f) => (
             <label key={f.name} className="block font-medium text-ink">

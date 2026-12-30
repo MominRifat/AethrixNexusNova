@@ -10,7 +10,7 @@ export function ProductGrid({ title, products, href }: { title: string; products
       <SectionHead title={title} href={href} />
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
         {products.slice(0, 8).map((p) => (
-          <li key={p.slug} className="reveal-card"><ProductCard product={p} /></li>
+          <li key={p.slug}><ProductCard product={p} /></li>
         ))}
       </ul>
     </section>

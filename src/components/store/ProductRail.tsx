@@ -13,7 +13,7 @@ export function ProductRail({ title, products, href }: { title: string; products
     <section aria-label={title} className="site-container">
       <Rail label={title} isMoving className={CARD_COLUMNS} head={(arrows) => <SectionHead title={title} href={href}>{arrows}</SectionHead>}>
         {products.map((p) => (
-          <li key={p.slug} className="reveal-card">
+          <li key={p.slug}>
             <ProductCard product={p} />
           </li>
         ))}

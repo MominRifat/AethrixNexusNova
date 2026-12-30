@@ -26,7 +26,7 @@ export async function Footer() {
   return (
     <footer className="on-ink relative -mt-10 overflow-hidden bg-[radial-gradient(circle_at_80%_0%,#12265c,#040a1e_55%)] pb-16 pt-10 font-medium text-[#c3cce4] xl:pb-0">
       <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[60%] opacity-35 [mask-image:linear-gradient(to_right,transparent,#000_45%),linear-gradient(#000_30%,transparent_85%)] [mask-composite:intersect] lg:block">
-        <ScreenWall className="h-full w-full" />
+        <ScreenWall isSlow className="footer-wall h-full w-full" />
       </div>
       <div className="site-container relative pb-10 pt-16">
         <Logo inverted />

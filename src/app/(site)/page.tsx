@@ -5,6 +5,7 @@ import { CustomerCards } from "@/components/home/CustomerCards";
 import { Globe } from "@/components/home/Globe";
 import { HomeBanner } from "@/components/home/HomeBanner";
 import { Newsletter } from "@/components/home/Newsletter";
+import { PlayOnView } from "@/components/home/PlayOnView";
 import { ProductGrid } from "@/components/home/ProductGrid";
 import { TabbedRail } from "@/components/home/TabbedRail";
 import { Tiles } from "@/components/home/Tiles";
@@ -44,6 +45,7 @@ export default async function HomePage() {
   return (
     <>
       <h1 className="sr-only">Aethrix Nexus Nova: e-commerce, management systems and software in Dhaka</h1>
+      <PlayOnView />
       <div className="stack">
         {slides.length > 0 && <HeroSlider slides={slides} />}
 
@@ -77,7 +79,7 @@ export default async function HomePage() {
             <h2 className="section-title">Shop by category</h2>
             <ul className="mt-5 grid grid-cols-2 gap-3 lg:mt-7 lg:grid-cols-4 lg:gap-6">
               {categories.map((c) => (
-                <li key={c.slug} className="reveal-card">
+                <li key={c.slug}>
                   <Link href={`/products?category=${c.slug}`} className="group flex h-full flex-col gap-3 rounded-[14px] border border-line p-[11px] text-sm font-semibold leading-5 text-ink transition-colors hover:border-brand hover:text-brand lg:h-20 lg:flex-row lg:items-center lg:text-[15px]">
                     <span className="grid h-14 w-[84px] shrink-0 place-items-center rounded-lg bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                       <CategoryIcon name={c.icon} size={26} />

@@ -55,6 +55,8 @@ npm run admin:create
 
 Then open [http://localhost:3000/admin](http://localhost:3000/admin). Run the same command again to reset a forgotten password.
 
+Customers never pay on the website. They either order at the listed price, or write their own price on a product page and wait for a call. Both arrive under Orders in the panel, where you save the final price you agreed.
+
 From the panel you can manage orders, messages, products, categories, the home slider, home banners, services, case studies, moving logos, reviews, questions, team and site settings.
 
 ### Database

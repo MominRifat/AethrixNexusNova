@@ -13,7 +13,7 @@ export async function notifyTeam(subject: string, text: string, replyTo: string)
   await transport.sendMail({
     from: { name: "Aethrix Nexus Nova", address: user },
     to: process.env.ADMIN_NOTIFICATION_EMAIL || user,
-    replyTo,
+    replyTo: replyTo || undefined,
     subject,
     text,
   });

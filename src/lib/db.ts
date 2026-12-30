@@ -71,6 +71,24 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, reset_at INTEGER NOT NULL)`,
 ];
 
+/** Columns added after a table was first made. Databases that already exist get them on the next start. */
+const NEW_COLUMNS = [
+  { table: "orders", name: "offer", type: "INTEGER" },
+  { table: "orders", name: "final_price", type: "INTEGER" },
+];
+
+async function addNewColumns(client: Client) {
+  for (const { table, name, type } of NEW_COLUMNS) {
+    const has = async () => (await client.execute(`PRAGMA table_info(${table})`)).rows.some((r) => r.name === name);
+    if (await has()) continue;
+    try {
+      await client.execute(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
+    } catch (error) {
+      if (!(await has())) throw error; // Another server starting at the same time may have added it first.
+    }
+  }
+}
+
 /** True on a host whose disk is wiped between runs, when no real database has been connected. */
 export const isTemporaryDatabase = Boolean(process.env.VERCEL) && !DATABASE_URL;
 
@@ -101,6 +119,7 @@ async function connect(): Promise<Client> {
   }
   const client = createClient({ url, authToken: DATABASE_AUTH_TOKEN });
   await client.batch(SCHEMA, "write");
+  await addNewColumns(client);
   // Claiming the marker first means only one of several starting servers does the seeding.
   const claim = async (key: string) => (await client.execute({ sql: "INSERT OR IGNORE INTO meta (key, value) VALUES (?, '1')", args: [key] })).rowsAffected > 0;
   if (await claim("seeded")) await seed(client);
@@ -112,7 +131,7 @@ async function connect(): Promise<Client> {
 }
 
 const store = globalThis as unknown as { __db?: Promise<Client>; __dbSchema?: string };
-const schemaKey = SCHEMA.join();
+const schemaKey = SCHEMA.join() + JSON.stringify(NEW_COLUMNS);
 
 function db(): Promise<Client> {
   // While developing, a changed table list has to reach a server that is already running.

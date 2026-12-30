@@ -9,9 +9,9 @@ export default async function OverviewPage() {
     `SELECT (SELECT COUNT(*) FROM orders WHERE status = 'new') AS orders,
             (SELECT COUNT(*) FROM leads WHERE status = 'new') AS leads,
             (SELECT COUNT(*) FROM products WHERE published = 1) AS products,
-            (SELECT COALESCE(SUM(total), 0) FROM orders WHERE status IN ('confirmed', 'in progress', 'delivered')) AS value`
+            (SELECT COALESCE(SUM(COALESCE(final_price, total)), 0) FROM orders WHERE status IN ('confirmed', 'in progress', 'delivered')) AS value`
   );
-  const orders = await all("SELECT id, number, name, total, status, created_at FROM orders ORDER BY id DESC LIMIT 6");
+  const orders = await all("SELECT id, number, name, total, offer, final_price, status, created_at FROM orders ORDER BY id DESC LIMIT 6");
   const leads = await all("SELECT id, name, company, scope, created_at FROM leads ORDER BY id DESC LIMIT 6");
   const tiles = [
     { label: "New orders", value: String(counts?.orders), href: "/admin/orders" },
@@ -35,16 +35,17 @@ export default async function OverviewPage() {
       <div className="mt-8 grid gap-6 xl:grid-cols-2">
         <section className="rounded-xl border border-line bg-paper p-6">
           <h2 className="text-xl">Latest orders</h2>
-          {orders.length === 0 && <p className="mt-3">No orders yet. They appear here when someone sends their cart.</p>}
+          {orders.length === 0 && <p className="mt-3">No orders yet. Orders and price requests both appear here.</p>}
           <ul className="mt-2 divide-y divide-line">
             {orders.map((o) => (
               <li key={String(o.id)} className="flex justify-between gap-4 py-3">
                 <span>
                   <strong className="block font-semibold text-ink">{String(o.name)}</strong>
                   {String(o.number)}, {String(o.status)}
+                  {o.offer !== null && `, asks for ${taka(Number(o.offer))}`}
                 </span>
                 <span className="text-right">
-                  <strong className="block font-semibold text-ink">{Number(o.total) ? taka(Number(o.total)) : "To quote"}</strong>
+                  <strong className="block font-semibold text-ink">{Number(o.final_price ?? o.total) ? taka(Number(o.final_price ?? o.total)) : "To quote"}</strong>
                   {formatDate(String(o.created_at))}
                 </span>
               </li>

@@ -30,9 +30,11 @@ export interface OrderState {
 const OrderSchema = z.object({
   name: z.string().trim().min(2, "Write your name.").max(100),
   phone: z.string().trim().regex(/^\+?[\d\s-]{10,18}$/, "Write a phone number we can call, like 01XXXXXXXXX."),
-  email: z.email("Check your email address.").max(120),
+  email: z.union([z.literal(""), z.email().max(120)], "Check your email address."),
   company: z.string().trim().max(120),
   note: z.string().trim().max(2000),
+  /** The price a customer asks for. Empty on a normal order. */
+  offer: z.union([z.literal("").transform(() => null), z.coerce.number().int().min(1).max(100_000_000)], "Write your price in taka, numbers only."),
   items: z
     .array(z.object({ slug: z.string().max(100), choices: z.array(z.string().max(120)).max(12) }))
     .min(1, "Your cart is empty.")
@@ -70,6 +72,7 @@ export async function placeOrder(_: OrderState, data: FormData): Promise<OrderSt
     email: field("email").trim(),
     company: field("company"),
     note: field("note"),
+    offer: field("offer").trim(),
     items,
   });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
@@ -95,17 +98,17 @@ export async function placeOrder(_: OrderState, data: FormData): Promise<OrderSt
   }
   const total = lines.reduce((sum, l) => sum + (l.price ?? 0), 0);
   const number = `ANN-${new Date().toISOString().slice(2, 10).replaceAll("-", "")}-${randomInt(1000, 10000)}`;
-  const { name, phone, email, company, note } = parsed.data;
+  const { name, phone, email, company, note, offer } = parsed.data;
   await run(
-    "INSERT INTO orders (number, name, phone, email, company, note, items, total) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-    [number, name, phone, email, company, note, JSON.stringify(lines), total]
+    "INSERT INTO orders (number, name, phone, email, company, note, items, total, offer) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    [number, name, phone, email, company, note, JSON.stringify(lines), total, offer]
   );
 
   const list = lines.map((l) => `- ${l.name} (${l.choices.join(", ")}): ${l.price === null ? "to quote" : `from ${taka(l.price)}`}`);
   const send = () =>
     isKept(
-      `New order ${number} from ${name}`,
-      `${name}\n${phone}\n${email}\n${company}\n\n${list.join("\n")}\n\nFrom ${taka(total)}\n\n${note}`,
+      offer ? `${name} asks for ${taka(offer)} (${number})` : `New order ${number} from ${name}`,
+      [name, phone, email, company, "", ...list, "", `Listed from ${taka(total)}`, offer && `Customer's price: ${taka(offer)}. Not ordered yet, call them first.`, "", note].filter((l) => l !== null).join("\n"),
       email
     );
   if (!isTemporaryDatabase) after(send);
