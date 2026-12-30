@@ -41,10 +41,10 @@ function Panel({ item }: { item: MenuItem }) {
       {products.length > 0 ? (
         <ul className="grid gap-5 rounded-[14px] bg-paper p-5" style={{ gridTemplateColumns: `repeat(${Math.min(products.length, 3)}, 200px)` }}>
           {products.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/products/${p.slug}`} className="group block text-[15px] font-semibold leading-snug text-ink hover:text-brand">
+            <li key={p.slug} className="min-w-0">
+              <Link href={`/products/${p.slug}`} title={p.name} className="group block text-[15px] font-semibold leading-snug text-ink hover:text-brand">
                 <ProductCover product={p} className="mb-2.5" />
-                {p.name}
+                <span className="block truncate">{p.name}</span>
               </Link>
             </li>
           ))}

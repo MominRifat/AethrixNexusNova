@@ -33,6 +33,19 @@
   --animate-grow: grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* The hand shows on everything that can be clicked, and only there. */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label:has(input:is([type="radio"], [type="checkbox"])),
+  input:is([type="radio"], [type="checkbox"], [type="file"], [type="submit"]),
+  ::file-selector-button {
+    cursor: pointer;
+  }
+}
+
 @keyframes word {
   from {
     transform: translateY(110%) rotate(4deg);

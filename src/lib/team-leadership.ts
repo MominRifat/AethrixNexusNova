@@ -4,6 +4,7 @@ interface LeaderProfile {
   name: string;
   role: string;
   bio: string;
+  github?: string;
 }
 
 export const LEADERSHIP_TEAM: LeaderProfile[] = [
@@ -12,6 +13,7 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     name: "Momin Ali Rifat",
     role: "Co-founder & CEO",
     bio: "Sets the direction, looks after client partnerships, and makes sure what we promise gets delivered.",
+    github: "https://github.com/MominRifat",
   },
   {
     id: "kamrul-hasan-siam",

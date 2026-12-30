@@ -75,6 +75,8 @@ const SCHEMA = [
 const NEW_COLUMNS = [
   { table: "orders", name: "offer", type: "INTEGER" },
   { table: "orders", name: "final_price", type: "INTEGER" },
+  { table: "team", name: "portfolio", type: "TEXT NOT NULL DEFAULT ''" },
+  { table: "team", name: "github", type: "TEXT NOT NULL DEFAULT ''" },
 ];
 
 async function addNewColumns(client: Client) {

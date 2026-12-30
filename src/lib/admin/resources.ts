@@ -176,6 +176,8 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "name", label: "Name", type: "text", required: true },
       { name: "role", label: "Role", type: "text", required: true },
       { name: "bio", label: "About them", type: "textarea", rows: 4 },
+      { name: "portfolio", label: "Portfolio link", type: "url", hint: "Starts with https://. Leave it empty to hide the button." },
+      { name: "github", label: "GitHub link", type: "url", hint: "For example: https://github.com/your-name. Leave it empty to hide the button." },
       image,
       published,
       sort,

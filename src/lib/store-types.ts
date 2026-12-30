@@ -96,6 +96,8 @@ export interface Person {
   role: string;
   bio: string;
   image: string;
+  portfolio: string;
+  github: string;
 }
 
 export const ORDER_STATUSES = ["new", "confirmed", "in progress", "delivered", "cancelled"] as const;

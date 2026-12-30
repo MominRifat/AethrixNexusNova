@@ -124,7 +124,7 @@ export const getFaqs = cache(async (): Promise<Faq[]> =>
 );
 
 export const getTeam = cache(async (): Promise<Person[]> =>
-  (await published("team")).map((r) => ({ id: Number(r.id), name: str(r.name), role: str(r.role), bio: str(r.bio), image: str(r.image) }))
+  (await published("team")).map((r) => ({ id: Number(r.id), name: str(r.name), role: str(r.role), bio: str(r.bio), image: str(r.image), portfolio: str(r.portfolio), github: str(r.github) }))
 );
 
 export const getBanners = cache(async (): Promise<Banner[]> =>

@@ -117,8 +117,8 @@ export async function seed(client: Client) {
       })),
       ...FAQS.map((f, i) => ({ sql: "INSERT INTO faqs (question, answer, sort) VALUES (?, ?, ?)", args: [...f, i] })),
       ...LEADERSHIP_TEAM.map((p, i) => ({
-        sql: "INSERT INTO team (name, role, bio, sort) VALUES (?, ?, ?, ?)",
-        args: [p.name, p.role, p.bio, i],
+        sql: "INSERT INTO team (name, role, bio, github, sort) VALUES (?, ?, ?, ?, ?)",
+        args: [p.name, p.role, p.bio, p.github ?? "", i],
       })),
       ...SAMPLES.flatMap((sample, i) => {
         const s = SYSTEMS.find((x) => x.id === sample.id);
