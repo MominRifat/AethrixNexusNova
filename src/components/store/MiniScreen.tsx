@@ -1,6 +1,7 @@
 import { Banknote, Bell, Laptop, MessageCircle, ScanBarcode, Search, Server, Shirt, ShoppingBag, ShoppingBasket, Truck, type LucideIcon } from "lucide-react";
 import { SYSTEMS } from "@/lib/systems";
 import { cn } from "@/lib/utils";
+import { FashionShop, GadgetShop, PerfumeShop } from "./ShopScreens";
 
 /** Interface drawings sized in cqw, so the same screen works as a thumbnail or a full laptop. */
 const ACCENTS: Record<string, string> = {
@@ -105,8 +106,12 @@ function StoreMini({ id }: { id: string }) {
   );
 }
 
+const SHOPS: Record<string, () => React.ReactNode> = { gadget: GadgetShop, fashion: FashionShop, perfume: PerfumeShop };
+
 export function MiniScreen({ preview, className }: { preview: string; className?: string }) {
   const [kind, id] = preview.split(":");
+  const Shop = kind === "shop" ? SHOPS[id] : undefined;
+  if (Shop) return <div aria-hidden="true" className={cn("overflow-hidden [container-type:inline-size]", className)}><Shop /></div>;
   return (
     <div aria-hidden="true" className={cn("overflow-hidden [container-type:inline-size]", className)}>
       {kind === "store" ? <StoreMini id={id} /> : <SystemMini id={id} />}

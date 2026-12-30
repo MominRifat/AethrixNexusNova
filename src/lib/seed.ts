@@ -20,8 +20,8 @@ const CATEGORIES = [
 ];
 
 const SLIDES = [
-  ["Management systems", "Management systems", "Ready bases for shops, clinics, schools, offices and restaurants, shaped around the way you work.", 55000, "Browse systems", "/products?category=systems", "navy", "systems"],
-  ["Online stores", "Online stores that sell", "bKash, Nagad and card checkout, with stock and orders in one place. On screen: Jersey Museum BD, a store we built.", 35000, "Browse stores", "/products?category=stores", "blue", "store"],
+  ["Online stores", "Online stores that sell", "bKash, Nagad and card checkout, with stock and orders in one place. On screen: example stores.", 35000, "Browse stores", "/products?category=stores", "navy", "store"],
+  ["Management systems", "Management systems", "Ready bases for shops, clinics, schools, offices and restaurants, shaped around the way you work.", 55000, "Browse systems", "/products?category=systems", "blue", "systems"],
   ["Web and mobile apps", "Web and mobile apps", "Your own product, from the first sketch to the version people open every day.", null, "See our services", "/services", "sky", "3"],
   ["AI assistants", "AI that answers in Bangla", "An assistant for your website or page that replies to customers, day and night.", null, "Talk to us", "/contact", "green", "4"],
   ["All services", "One IT team for all of it", "Design, software, hosting and support, from three founders in Dhaka.", null, "See all services", "/services", "clouds", "all"],
@@ -70,7 +70,7 @@ const BANNERS = [
 ];
 
 const LATER_SLIDES = [
-  ["Restaurants", "Restaurant system", "Orders go from the table to the kitchen screen, then to the bill.", 55000, "View details", "/products/restaurant-management-system", "wine", "restaurant", "", 0],
+  ["Restaurants", "Restaurant system", "Orders go from the table to the kitchen screen, then to the bill.", 55000, "View details", "/products/restaurant-management-system", "wine", "restaurant", "", 1],
   ["Stores we built", "Jersey Museum BD", "A football jersey shop we built, selling across Bangladesh.", null, "Read the story", "/case-studies/jersey-museum-bd", "green", "store", "/work/jersey-museum-bd.webp", 3],
 ];
 
@@ -117,8 +117,8 @@ export async function seed(client: Client) {
       })),
       ...FAQS.map((f, i) => ({ sql: "INSERT INTO faqs (question, answer, sort) VALUES (?, ?, ?)", args: [...f, i] })),
       ...LEADERSHIP_TEAM.map((p, i) => ({
-        sql: "INSERT INTO team (name, role, bio, github, sort) VALUES (?, ?, ?, ?, ?)",
-        args: [p.name, p.role, p.bio, p.github ?? "", i],
+        sql: "INSERT INTO team (name, role, bio, portfolio, github, sort) VALUES (?, ?, ?, ?, ?, ?)",
+        args: [p.name, p.role, p.bio, p.portfolio, p.github, i],
       })),
       ...SAMPLES.flatMap((sample, i) => {
         const s = SYSTEMS.find((x) => x.id === sample.id);

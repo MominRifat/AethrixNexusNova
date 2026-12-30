@@ -21,7 +21,7 @@ export const SCENES = [
 export const SLIDE_ART = [
   { value: "systems", label: "Laptop with floating system screens" },
   { value: "restaurant", label: "Laptop with the restaurant system" },
-  { value: "store", label: "Laptop with Jersey Museum BD" },
+  { value: "store", label: "Laptop, phone and tablet with example stores" },
   { value: "all", label: "3D logo with every service" },
   ...SCENES,
 ];

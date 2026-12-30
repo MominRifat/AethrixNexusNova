@@ -27,10 +27,10 @@ export async function Team() {
   return (
     <section id="team" className="site-container">
       <h2 className="section-title">Meet the Masterminds</h2>
-      <ul className="mt-5 grid gap-x-6 gap-y-10 md:grid-cols-3 lg:mt-7">
+      <ul className="mt-5 grid gap-6 md:grid-cols-3 lg:mt-7">
         {team.map((person, i) => (
-          <li key={person.id} className="reveal-card">
-            <div className={cn("relative aspect-[5/4] overflow-hidden rounded-3xl", TILES[i % TILES.length])}>
+          <li key={person.id} className="reveal-card flex flex-col rounded-[28px] border border-line bg-paper p-3 shadow-[0_18px_40px_-28px_rgb(11_29_75/0.45)]">
+            <div className={cn("relative aspect-[5/4] overflow-hidden rounded-[20px]", TILES[i % TILES.length])}>
               {person.image ? (
                 <Image src={person.image} alt={person.name} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
               ) : (
@@ -39,23 +39,25 @@ export async function Team() {
                 </span>
               )}
             </div>
-            <h3 className="mt-4 text-xl">{person.name}</h3>
-            <p className="mt-0.5 text-[15px] font-semibold text-brand">{person.role}</p>
-            <p className="mt-2">{person.bio}</p>
-            {(person.portfolio || person.github) && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {person.portfolio && (
-                  <ButtonLink href={person.portfolio} aria-label={`Portfolio of ${person.name}`} {...linkStyle}>
-                    <BriefcaseBusiness size={18} aria-hidden="true" /> Portfolio
-                  </ButtonLink>
-                )}
-                {person.github && (
-                  <ButtonLink href={person.github} aria-label={`GitHub of ${person.name}`} variant="line" {...linkStyle}>
-                    <GitHubMark /> GitHub
-                  </ButtonLink>
-                )}
-              </div>
-            )}
+            <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+              <h3 className="text-xl">{person.name}</h3>
+              <p className="mt-0.5 text-[15px] font-semibold text-brand">{person.role}</p>
+              <p className="mt-2">{person.bio}</p>
+              {(person.portfolio || person.github) && (
+                <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                  {person.portfolio && (
+                    <ButtonLink href={person.portfolio} aria-label={`Portfolio of ${person.name}`} {...linkStyle}>
+                      <BriefcaseBusiness size={18} aria-hidden="true" /> Portfolio
+                    </ButtonLink>
+                  )}
+                  {person.github && (
+                    <ButtonLink href={person.github} aria-label={`GitHub of ${person.name}`} variant="line" {...linkStyle}>
+                      <GitHubMark /> GitHub
+                    </ButtonLink>
+                  )}
+                </div>
+              )}
+            </div>
           </li>
         ))}
       </ul>

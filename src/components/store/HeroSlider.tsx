@@ -34,12 +34,16 @@ const LINEUPS: Record<string, { left: string[]; right: string[]; phone: string; 
     laptop: "system:restaurant",
   },
   store: {
-    left: ["store:grocery", "store:fashion", "store:gadget", "store:company"],
-    right: ["store:gadget", "store:company", "store:grocery", "store:fashion"],
-    phone: "store:fashion",
-    tablet: "store:grocery",
+    left: ["shop:fashion", "store:grocery", "shop:gadget", "store:company"],
+    right: ["shop:gadget", "store:company", "shop:fashion", "store:grocery"],
+    phone: "shop:perfume",
+    tablet: "shop:fashion",
+    laptop: "shop:gadget",
   },
 };
+
+/** Beside a real project only plain drawings move, so no example shop looks like a client's. */
+const PLAIN_SIDES = { left: ["store:grocery", "store:fashion", "store:gadget", "store:company"], right: ["store:gadget", "store:company", "store:grocery", "store:fashion"] };
 
 function SideScreens({ previews, side }: { previews: string[]; side: "left" | "right" }) {
   return (
@@ -53,20 +57,19 @@ function SideScreens({ previews, side }: { previews: string[]; side: "left" | "r
   );
 }
 
-function DeviceArt({ name, image }: { name: string; image?: string }) {
+function DeviceArt({ name, image, address }: { name: string; image?: string; address?: string }) {
   const lineup = LINEUPS[name] ?? LINEUPS.systems;
   return (
     <div className="absolute inset-0 [container-type:size]">
-      <Laptop preview={image ? undefined : lineup.laptop ?? "system:school"} image={image} className="hero-laptop" />
-      <Phone preview={lineup.phone} className="hero-phone in in-turn" />
-      <Tablet preview={lineup.tablet} className="hero-tablet in in-turn" />
+      <Laptop preview={image ? undefined : lineup.laptop ?? "system:school"} image={image} address={address} className="hero-laptop" />
+      <Phone preview={lineup.phone} image={image} address={address} className="hero-phone in in-turn" />
+      <Tablet preview={lineup.tablet} image={image} address={address} className="hero-tablet in in-turn" />
     </div>
   );
 }
 
 function SlideArt({ slide }: { slide: Slide }) {
-  if (slide.image) return <DeviceArt name="store" image={slide.image} />;
-  if (slide.art === "store") return <DeviceArt name="store" image="/work/jersey-museum-bd.webp" />;
+  if (slide.image) return <DeviceArt name="store" image={slide.image} address={slide.title} />;
   if (slide.art in LINEUPS) return <DeviceArt name={slide.art} />;
   return <NovaStage active={slide.art === "all" ? undefined : Number(slide.art)} className="absolute inset-0" />;
 }
@@ -126,8 +129,8 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         </div>
         {slide.art in LINEUPS && (
           <>
-            <SideScreens previews={LINEUPS[slide.art].left} side="left" />
-            <SideScreens previews={LINEUPS[slide.art].right} side="right" />
+            <SideScreens previews={(slide.image ? PLAIN_SIDES : LINEUPS[slide.art]).left} side="left" />
+            <SideScreens previews={(slide.image ? PLAIN_SIDES : LINEUPS[slide.art]).right} side="right" />
           </>
         )}
         <div className="relative flex-1"><SlideArt slide={slide} /></div>
