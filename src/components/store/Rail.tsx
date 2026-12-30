@@ -2,6 +2,7 @@
 
 import { Children, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { riseOnView } from "@/lib/rise";
 import { cn } from "@/lib/utils";
 
 const arrow =
@@ -46,6 +47,8 @@ export function Rail({ label, head, className, isMoving = false, children }: Rai
     };
   }, [count]);
 
+  useEffect(() => (rail.current ? riseOnView(rail.current, { together: true }) : undefined), []);
+
   const go = (to: number) => {
     const el = rail.current;
     if (el) el.scrollTo({ left: (to / Math.max(1, view.stops - 1)) * (el.scrollWidth - el.clientWidth), behavior: "smooth" });
@@ -75,11 +78,11 @@ export function Rail({ label, head, className, isMoving = false, children }: Rai
   return (
     <div onPointerEnter={() => setIsHeld(true)} onPointerLeave={() => setIsHeld(false)} onFocus={() => setIsHeld(true)} onBlur={() => setIsHeld(false)}>
       {head(arrows)}
-      <ul ref={rail} tabIndex={0} aria-label={`${label}, scrolls sideways`} className={cn("rail relative -mx-5 -my-5 scroll-px-5 gap-4 px-5 py-5 sm:gap-6", className)}>
+      <ul ref={rail} tabIndex={0} aria-label={`${label}, scrolls sideways`} className={cn("rail relative -mx-5 -mb-[60px] -mt-5 scroll-px-5 gap-4 px-5 pb-[60px] pt-5 sm:gap-6", className)}>
         {children}
       </ul>
       {view.stops > 1 && (
-        <div className="mt-4 flex h-8 items-center gap-1">
+        <div className="relative mt-4 flex h-8 w-fit items-center gap-1">
           {Array.from({ length: view.stops }, (_, i) => (
             <button key={i} type="button" aria-label={`Go to ${i + 1} of ${view.stops}`} aria-current={i === view.at} onClick={() => go(i)} className="grid h-6 min-w-5 place-items-center">
               <span className={cn("block h-2 rounded-full transition-all duration-300", i === view.at ? "w-[18px] bg-brand" : "w-2 bg-[#c5cede]")} />

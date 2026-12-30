@@ -4,6 +4,7 @@ import { LayoutGrid, List } from "lucide-react";
 import { CategoryTabs } from "@/components/store/CategoryTabs";
 import { PageHead } from "@/components/store/PageHead";
 import { ProductCard } from "@/components/store/ProductCard";
+import { RiseList } from "@/components/store/RiseList";
 import { SearchBox } from "@/components/store/SearchBox";
 import { SortSelect } from "@/components/store/SortSelect";
 import { ButtonLink } from "@/components/ui/Button";
@@ -102,13 +103,13 @@ export default async function ProductsPage({ searchParams }: Props) {
             </ButtonLink>
           </div>
         ) : (
-          <ul className={isList ? "space-y-4 sm:space-y-6" : "grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4"}>
+          <RiseList className={isList ? "space-y-4 sm:space-y-6" : "grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4"}>
             {products.map((p) => (
               <li key={p.slug}>
                 <ProductCard product={p} layout={isList ? "list" : "grid"} />
               </li>
             ))}
-          </ul>
+          </RiseList>
         )}
       </div>
     </>
