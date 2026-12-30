@@ -20,7 +20,7 @@ export function ScrollToTop({ whatsapp }: { whatsapp: string | null }) {
   };
 
   return (
-    <div className="fixed bottom-20 right-4 z-30 flex flex-col items-end gap-3 xl:bottom-6 xl:right-6">
+    <div className="fixed bottom-[calc(88px+env(safe-area-inset-bottom))] right-4 z-30 flex flex-col items-end gap-3 xl:bottom-6 xl:right-6">
       {isVisible && (
         <button
           type="button"

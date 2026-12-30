@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LayoutGrid, List } from "lucide-react";
+import { CategoryTabs } from "@/components/store/CategoryTabs";
 import { PageHead } from "@/components/store/PageHead";
 import { ProductCard } from "@/components/store/ProductCard";
 import { SearchBox } from "@/components/store/SearchBox";
@@ -65,28 +66,22 @@ export default async function ProductsPage({ searchParams }: Props) {
   if (query.sort === "name") products.sort((a, b) => a.name.localeCompare(b.name));
 
   const isList = query.view === "list";
-  const chip = (isActive: boolean) =>
-    cn("inline-flex min-h-11 items-center rounded-[10px] border px-4 text-[15px] font-semibold transition-colors", isActive ? "border-brand bg-brand text-white" : "border-[#c9d1e0] text-ink hover:border-brand hover:text-brand");
-  const viewButton = (isActive: boolean) => cn("grid h-9 w-10 place-items-center rounded-lg", isActive ? "bg-paper text-brand" : "text-ink-3 hover:text-ink");
+  const viewButton = (isActive: boolean) => cn("grid h-9 w-11 place-items-center rounded-full transition-colors", isActive ? "bg-paper text-brand shadow-[0_1px_4px_rgb(11_29_75/0.16)]" : "text-ink-3 hover:text-ink");
 
   return (
     <>
       <PageHead title={query.q ? `Results for “${query.q}”` : (category?.name ?? "All products")} count={products.length} crumbs={category || query.q ? [{ label: "Products", href: "/products" }] : []} />
-      <div className="site-container pb-24 pt-[34px]">
-        <div className="mb-[22px] flex flex-wrap items-center gap-3">
-          <nav aria-label="Categories" className="flex flex-wrap gap-2">
-            <Link href={link(query, { category: "" })} aria-current={!category ? "page" : undefined} className={chip(!category)}>
-              All
-            </Link>
-            {categories.map((c) => (
-              <Link key={c.slug} href={link(query, { category: c.slug })} aria-current={c.slug === category?.slug ? "page" : undefined} className={chip(c.slug === category?.slug)}>
-                {c.name}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center gap-3 lg:ml-auto">
+      <div className="site-container pb-24 pt-5 md:pt-[34px]">
+        <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-6">
+          <CategoryTabs
+            tabs={[
+              { label: "All", href: link(query, { category: "" }), icon: "", isActive: !category },
+              ...categories.map((c) => ({ label: c.name, href: link(query, { category: c.slug }), icon: c.icon || "dashboard", isActive: c.slug === category?.slug })),
+            ]}
+          />
+          <div className="flex items-center gap-2 lg:pt-1">
             <SortSelect value={link(query, {})} options={SORTS.map((s) => ({ label: s.label, href: link(query, { sort: s.id }) }))} />
-            <div className="flex rounded-[10px] bg-[#e6ebf5] p-1">
+            <div className="flex shrink-0 rounded-full bg-mist p-1">
               <Link href={link(query, { view: "" })} scroll={false} aria-label="Grid view" aria-current={!isList} className={viewButton(!isList)}>
                 <LayoutGrid size={18} />
               </Link>
@@ -107,9 +102,9 @@ export default async function ProductsPage({ searchParams }: Props) {
             </ButtonLink>
           </div>
         ) : (
-          <ul className={isList ? "space-y-6" : "grid grid-cols-1 gap-x-6 gap-y-10 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"}>
+          <ul className={isList ? "space-y-4 sm:space-y-6" : "grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4"}>
             {products.map((p) => (
-              <li key={p.slug} className="reveal-card">
+              <li key={p.slug}>
                 <ProductCard product={p} layout={isList ? "list" : "grid"} />
               </li>
             ))}
